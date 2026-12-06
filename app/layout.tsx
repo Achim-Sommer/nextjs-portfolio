@@ -1,25 +1,11 @@
 import './globals.css'
 import Script from 'next/script'
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { plexSans, plexMono } from '@/lib/fonts'
 import { Providers } from './providers'
 import ClientWidgets from './client-widgets'
 import { ogImageUrl } from '@/lib/og-image'
 import { jsonLd, personSchema, websiteSchema } from '@/lib/schema'
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-plex-sans',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400'],
-  display: 'swap',
-  variable: '--font-plex-mono',
-});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://achimsommer.com';
 const umamiUrl = process.env.NEXT_PUBLIC_UMAMI_URL;
