@@ -97,6 +97,7 @@ export default function BreakEvenChart({
   const breakEven = breakEvenMonths(product, discount ? RENT_DISCOUNT : 0, pass);
   const pays = Number.isFinite(breakEven);
   const running = lifetimeRunning(product, pass);
+  const hasRunningCosts = running > 0;
   /** Gesamtkosten der Lifetime-Variante nach m Monaten */
   const life = (m: number) => lifetimeCost(product, m, pass);
   const breakEvenText = pays ? `${months1(breakEven)} Monate` : 'nie';
@@ -203,7 +204,7 @@ export default function BreakEvenChart({
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
             <input type="checkbox" checked={pass} onChange={(e) => setPass(e.target.checked)} className="accent-[#ff6a2b]" />
-            ZapX Pass einrechnen ({eur(PASS_MONTHLY)} je 30 Tage)
+            Grundpreis des ZapX Pass einrechnen ({eur(PASS_MONTHLY)} je 30 Tage)
           </label>
           <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
             <input type="checkbox" checked={discount} onChange={(e) => setDiscount(e.target.checked)} className="accent-[#ff6a2b]" />
@@ -260,7 +261,7 @@ export default function BreakEvenChart({
           viewBox={`0 0 ${W} ${H}`}
           className="block h-auto w-full touch-pan-y select-none"
           role="img"
-          aria-label={`${product.name}: Miete ${eur(monthly)} pro Monat gegen ${eur(product.lifetime)} einmalig${pass ? ` plus ${eur(running)} laufend` : ''}. Break-even: ${breakEvenText}.`}
+          aria-label={`${product.name}: Miete ${eur(monthly)} pro Monat gegen ${eur(product.lifetime)} einmalig${hasRunningCosts ? ` plus ${eur(running)} laufend` : ''}. Break-even: ${breakEvenText}.`}
           onPointerMove={onPointer}
           onPointerDown={onPointer}
           onPointerLeave={() => setHover(null)}
@@ -319,7 +320,7 @@ export default function BreakEvenChart({
 
             {/* Linienbeschriftung */}
             <text x={W - PAD.right} y={geo.lifeEnd + 18} textAnchor="end" className={`fill-muted text-[12px] ${visible ? 'animate-fade' : 'opacity-0'}`} style={{ animationDelay: '0.8s' }}>
-              {pass ? 'Lifetime plus ZapX Pass' : 'Lifetime einmalig'}
+              {hasRunningCosts ? 'Lifetime + laufende Kosten' : 'Lifetime einmalig'}
             </text>
             <text x={W - PAD.right - 4} y={geo.y(monthly * MONTHS) - 10} textAnchor="end" className={`fill-accent text-[12px] ${visible ? 'animate-fade' : 'opacity-0'}`} style={{ animationDelay: '1.2s' }}>
               Miete summiert
@@ -357,10 +358,10 @@ export default function BreakEvenChart({
           <div className="font-mono text-fg">{eur(monthly)}</div>
         </div>
         <div>
-          <div className="text-faint">Lifetime einmalig{pass ? ' + laufend' : ''}</div>
+          <div className="text-faint">Lifetime einmalig{hasRunningCosts ? ' + laufend' : ''}</div>
           <div className="font-mono text-fg">
             {eur(product.lifetime)}
-            {pass ? ` + ${eur(running)}` : ''}
+            {hasRunningCosts ? ` + ${eur(running)}` : ''}
           </div>
         </div>
         <div>
@@ -370,11 +371,11 @@ export default function BreakEvenChart({
       </div>
       {!pays && (
         <div className="mt-4 border border-line bg-canvas px-3 py-2 text-sm text-muted">
-          Bei diesem Paket kostet der ZapX Pass so viel wie die Miete oder mehr. Der Kauf rechnet sich nur, wenn der Pass ohnehin
-          schon für einen anderen Server läuft.
+          Bei diesem Paket sind die laufenden Lifetime-Kosten mindestens so hoch wie die Miete.
+          Der Kauf rechnet sich mit diesen Einstellungen nicht.
         </div>
       )}
-      <div className="mt-3 text-xs text-faint">Fahre mit der Maus über das Diagramm oder tippe darauf, um einzelne Monate zu sehen. Lifetime-Server setzen laut ZAP-Hosting einen aktiven ZapX Pass voraus. Preise ohne Gewähr.</div>
+      <div className="mt-3 text-xs text-faint">Fahre mit der Maus über das Diagramm oder tippe darauf, um einzelne Monate zu sehen. Lifetime-Server setzen laut ZAP-Hosting einen aktiven ZapX Pass voraus. Beim Dedicated Server bleibt der separate Slot auch bei abgewähltem Pass in der Rechnung. Preise ohne Gewähr.</div>
     </div>
   );
 }

@@ -57,7 +57,7 @@ export const findProduct = (id: string) => HOSTING_PRODUCTS.find((p) => p.id ===
 
 /** Laufende Kosten eines Lifetime-Servers je 30 Tage */
 export const lifetimeRunning = (p: Pick<HostingProduct, 'lifetimeExtra'>, pass = true) =>
-  pass ? PASS_MONTHLY + (p.lifetimeExtra ?? 0) : 0;
+  (pass ? PASS_MONTHLY : 0) + (p.lifetimeExtra ?? 0);
 
 /** Gesamtkosten eines Lifetime-Servers nach einer Zahl von Monaten */
 export const lifetimeCost = (p: Pick<HostingProduct, 'lifetime' | 'lifetimeExtra'>, months: number, pass = true) =>
@@ -65,7 +65,7 @@ export const lifetimeCost = (p: Pick<HostingProduct, 'lifetime' | 'lifetimeExtra
 
 /**
  * Monate, bis der Kauf günstiger ist als die Miete. Mit `pass` werden die
- * laufenden Kosten des ZapX Pass eingerechnet. Infinity = rechnet sich nie,
+ * laufenden Kosten des ZapX Pass eingerechnet. Pflicht-Slots bleiben immer enthalten. Infinity = rechnet sich nie,
  * weil die laufenden Kosten so hoch sind wie die Miete.
  */
 export const breakEvenMonths = (
