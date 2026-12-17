@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
-import NetworkDiagram from './Hardware';
+import NetworkDiagram from './NetworkDiagram';
 import { Container } from '../home/primitives';
 
 const FACTS = [

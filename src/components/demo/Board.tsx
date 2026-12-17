@@ -24,7 +24,7 @@ const formatDay = (date: string) =>
 
 /**
  * Aktivität aus GitHub und GitLab in einem Kalender, Tag für Tag addiert.
- * Daten kommen von /demo-calendar.json.
+ * Daten kommen von /api/contributions.
  */
 export default function ContributionCalendar() {
   const [data, setData] = useState<ContributionsResponse | null>(null);
@@ -45,7 +45,7 @@ export default function ContributionCalendar() {
 
   useEffect(() => {
     let active = true;
-    fetch('/demo-calendar.json')
+    fetch('/api/contributions')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((json: ContributionsResponse) => active && setData(json))
       .catch(() => active && setFailed(true));
