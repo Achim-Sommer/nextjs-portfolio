@@ -14,10 +14,10 @@ import Contact from '@/components/demo/Contact';
 import Hosting from './Hosting';
 import { Wiring } from './Wiring';
 import Footer from './Footer';
-import type { BlogListItem } from '../../../lib/blog';
+import type { LatestBlogPost } from '../../../lib/blog';
 
 interface MainContentProps {
-  latestPosts?: BlogListItem[];
+  latestPosts?: LatestBlogPost[];
 }
 
 export default function MainContent({ latestPosts }: MainContentProps) {
