@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
-import type { BlogListItem } from '../../../lib/blog';
+import type { LatestBlogPost } from '../../../lib/blog';
 import { Reveal, Section, SectionHeading } from '../home/primitives';
 
 interface LatestPostsProps {
-  posts: BlogListItem[];
+  posts: LatestBlogPost[];
 }
 
 /** "2026-07-10" zu "10.07.2026", ohne Zeitzonen-Abhängigkeit zwischen Server und Browser */
@@ -31,10 +32,13 @@ export default function LatestPosts({ posts }: LatestPostsProps) {
               <Reveal delay={i * 0.05}>
                 <Link href={`/blog/${post.slug}`} className="group grid gap-4 pb-6">
                   <span className="font-mono text-xs text-faint sm:pt-1.5">
-                    <img
+                    <Image
                       alt=""
+                      width={1200}
+                      height={post.previewHeight}
+                      unoptimized
                       className="w-full aspect-video object-cover mb-5"
-                      src={`/img/og/${post.slug}.jpg`}
+                      src={post.previewImage}
                     />
                     {formatDate(post.frontmatter.date)}
                   </span>
