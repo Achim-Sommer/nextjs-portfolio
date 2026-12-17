@@ -19,6 +19,7 @@ import {
   seededRandom,
   toPercent,
 } from './data';
+import { networkLabel } from './data';
 
 /** Flächen eines Quaders. Eckindex als Bitmaske: 1 = +x, 2 = +y, 4 = +z. */
 const FACES: { normal: Vec3; corners: number[]; color: string }[] = [
@@ -160,9 +161,11 @@ export const layerLabels = LAYERS.map((layer, i) => ({
 export default function NetworkFallback({
   animated = false,
   showLabels = true,
+  locale = "de",
 }: {
   animated?: boolean;
   showLabels?: boolean;
+  locale?: "de" | "en";
 }) {
   const { width, height } = EXTENT;
 
@@ -209,7 +212,7 @@ export default function NetworkFallback({
               className="absolute translate-y-2 whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-faint"
               style={{ left: `${l.position.left}%`, top: `${l.position.top}%` }}
             >
-              <span className="text-accent">0{l.index}</span> {l.title}
+              <span className="text-accent">0{l.index}</span> {networkLabel(l.title, locale)}
             </span>
           ))}
           {pinnedLabels.map((l) => (
@@ -218,7 +221,7 @@ export default function NetworkFallback({
               className="absolute -translate-x-1/2 -translate-y-full whitespace-nowrap pb-1 text-[9px] uppercase tracking-[0.08em] text-muted sm:text-[10px]"
               style={{ left: `${l.position.left}%`, top: `${l.position.top}%` }}
             >
-              {l.label}
+              {networkLabel(l.label, locale)}
             </span>
           ))}
         </div>

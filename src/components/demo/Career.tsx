@@ -1,5 +1,7 @@
 'use client';
+import { usePortfolioLocale } from './locale';
 import { useEffect, useRef, useState } from 'react';
+import { careerEnglish } from './career-en';
 import { careerStations, education, type CareerStation } from '@/data/career';
 import { Section, SectionHeading } from '../home/primitives';
 import { FiArrowUpRight } from 'react-icons/fi';
@@ -20,7 +22,8 @@ const study: CareerStation = {
   tech: [],
   accent: education.accent,
 };
-const rows = [...careerStations.slice(0, 4), study, careerStations[4]];
+const rowsDe = [...careerStations.slice(0, 4), study, careerStations[4]];
+const rowsEn = rowsDe.map((row) => ({ ...row, ...careerEnglish[row.id] }));
 const colors = ['#ffaf3d', '#9690ff', '#ff862d', '#ff385f', '#02c7b2', '#ff6a2b'];
 const logos = [
   'https://avatars.githubusercontent.com/u/113380580?s=200&v=4',
@@ -32,8 +35,8 @@ const logos = [
 ];
 const tracks = ['#ff702e', '#f3eee4', '#02c7b2'];
 const lane = [0, 0, 0, 0, 2, 1];
-function Pass({ index }: { index: number }) {
-  const row = rows[index];
+function Pass({ index, row }: { index: number; row: CareerStation }) {
+  const { t } = usePortfolioLocale();
   return (
     <div className="badgeDock" aria-hidden="true" style={{ '--brand': colors[index] } as React.CSSProperties}>
       <div className="strapAS" />
@@ -58,7 +61,7 @@ function Pass({ index }: { index: number }) {
           <div className="passInfo">
             <strong>Achim Sommer</strong>
             <span>{row.role}</span>
-            <small>{row.id === 'fom' ? 'Bachelorarbeit eingereicht' : row.period}</small>
+            <small>{row.id === 'fom' ? t('Bachelorarbeit eingereicht', 'Bachelor’s thesis submitted') : row.period}</small>
           </div>
           <div className="barsAS" />
         </div>
@@ -70,6 +73,8 @@ function Pass({ index }: { index: number }) {
   );
 }
 export default function Career() {
+  const { t, locale } = usePortfolioLocale();
+  const rows = locale === 'de' ? rowsDe : rowsEn;
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -132,18 +137,16 @@ export default function Career() {
   }, []);
   return (
     <Section id="erfahrung">
-      <SectionHeading index="03" label="Werdegang" title="Von der Systemadministration zur IT-Leitung.">
+      <SectionHeading index="03" label={t("Werdegang", "Experience")} title={t("Von der Systemadministration zur IT-Leitung.", "From system administration to leading IT.")}>
         <p>
-          Mein Weg in die IT begann 2018 mit eigenen Softwareprojekten. Über die Systemadministration und
-          SAP-Entwicklung führte er mich schließlich in die IT-Leitung. Parallel dazu habe ich ab 2023
-          berufsbegleitend Wirtschaftsinformatik an der FOM studiert.
+          {t("Mein Weg in die IT begann 2018 mit eigenen Softwareprojekten. Über die Systemadministration und SAP-Entwicklung führte er mich schließlich in die IT-Leitung. Parallel dazu habe ich ab 2023 berufsbegleitend Wirtschaftsinformatik an der FOM studiert.", "I started in IT in 2018 with my own software projects. I went from system administration and SAP development to leading an IT team. In 2023, I began studying Business Information Systems part-time at FOM alongside my job.")}
         </p>
       </SectionHeading>
       <div className="journeyAS">
-        <Pass index={active} />
+        <Pass index={active} row={rows[active]} />
         <div className="min-w-0">
           <div className="trackLegend">
-            {['Beruf', 'Selbstständig', 'Studium'].map((t, i) => (
+            {[t('Beruf', 'Employment'), t('Selbstständig', 'Self-employment'), t('Studium', 'Education')].map((t, i) => (
               <span key={t}>
                 <i style={{ background: tracks[i] }} />
                 {t}
@@ -191,7 +194,7 @@ export default function Career() {
                   <p className="mt-4 font-mono text-xs leading-relaxed text-muted">{r.tech.join(' / ')}</p>
                 )}
                 <div className="duties">
-                  <h4>{r.id === 'fom' ? 'Schwerpunkte im Studium' : 'Aufgaben'}</h4>
+                  <h4>{r.id === 'fom' ? t('Schwerpunkte im Studium', 'Areas of study') : t('Aufgaben', 'Responsibilities')}</h4>
                   <ul>
                     {r.highlights.map((t) => (
                       <li key={t}>{t}</li>
@@ -201,7 +204,7 @@ export default function Career() {
                 </div>
                 {r.id === 'fom' && (
                   <a className="mt-5 inline-block text-sm text-accent" href="#studium">
-                    Module und Studienarbeiten ansehen ↓
+                    {t("Module und Studienarbeiten ansehen ↓", "View modules and papers ↓")}
                   </a>
                 )}
               </li>

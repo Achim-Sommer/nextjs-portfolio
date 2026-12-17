@@ -1,5 +1,6 @@
 'use client';
 
+import { usePortfolioLocale } from './locale';
 import React, { useEffect, useState } from 'react';
 import { ActivityCalendar, type Activity } from 'react-activity-calendar';
 import { Tooltip } from 'react-tooltip';
@@ -15,8 +16,9 @@ const CALENDAR_THEME = { dark: ['#161615', '#3d1f12', '#6b3014', '#b04a1c', '#ff
 
 const MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 
-const formatDay = (date: string) =>
-  new Date(`${date}T12:00:00Z`).toLocaleDateString('de-DE', {
+const formatDay = (date: string, locale: 'de' | 'en') =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', {
+    timeZone: 'UTC',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -27,6 +29,7 @@ const formatDay = (date: string) =>
  * Daten kommen von /api/contributions.
  */
 export default function ContributionCalendar() {
+  const { t, locale } = usePortfolioLocale();
   const [data, setData] = useState<ContributionsResponse | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -104,7 +107,7 @@ export default function ContributionCalendar() {
   }, [data]);
 
   if (failed) {
-    return <p className="text-sm text-muted">Der Aktivitätskalender lässt sich gerade nicht laden.</p>;
+    return <p className="text-sm text-muted">{t("Der Aktivitätskalender lässt sich gerade nicht laden.", "The contribution calendar is temporarily unavailable.")}</p>;
   }
 
   return (
@@ -119,16 +122,16 @@ export default function ContributionCalendar() {
         fontSize={11}
         theme={CALENDAR_THEME}
         labels={{
-          totalCount: '{{count}} Beiträge im letzten Jahr',
-          months: MONTHS,
-          weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
-          legend: { less: 'Weniger', more: 'Mehr' },
+          totalCount: t('{{count}} Beiträge im letzten Jahr', '{{count}} contributions in the past year'),
+          months: locale === 'de' ? MONTHS : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          weekdays: locale === 'de' ? ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          legend: { less: t('Weniger', 'Less'), more: t('Mehr', 'More') },
         }}
         style={{ color: '#8e8d89' }}
         renderBlock={(block, activity) =>
           React.cloneElement(block, {
             'data-tooltip-id': 'contribution-tooltip',
-            'data-tooltip-content': `${activity.count} ${activity.count === 1 ? 'Beitrag' : 'Beiträge'} am ${formatDay(activity.date)}`,
+            'data-tooltip-content': `${activity.count} ${activity.count === 1 ? t('Beitrag', 'contribution') : t('Beiträge', 'contributions')} ${t('am', 'on')} ${formatDay(activity.date, locale)}`,
           })
         }
       />
@@ -137,15 +140,15 @@ export default function ContributionCalendar() {
         <div className="statsAS">
           <div>
             <strong>0</strong>
-            <span>Beiträge</span>
+            <span>{t("Beiträge", "Contributions")}</span>
           </div>
           <div>
             <strong>0</strong>
-            <span>Aktive Tage</span>
+            <span>{t("Aktive Tage", "Active days")}</span>
           </div>
           <div>
             <strong>0</strong>
-            <span>Beiträge am stärksten Tag</span>
+            <span>{t("Beiträge am stärksten Tag", "Most contributions in one day")}</span>
           </div>
         </div>
       )}
@@ -153,11 +156,11 @@ export default function ContributionCalendar() {
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
           <span>
             GitHub{' '}
-            <span className="text-fg">{data.sources.github ? data.totals.github : 'nicht erreichbar'}</span>
+            <span className="text-fg">{data.sources.github ? data.totals.github : t('nicht erreichbar', 'unavailable')}</span>
           </span>
           <span>
             GitLab{' '}
-            <span className="text-fg">{data.sources.gitlab ? data.totals.gitlab : 'nicht erreichbar'}</span>
+            <span className="text-fg">{data.sources.gitlab ? data.totals.gitlab : t('nicht erreichbar', 'unavailable')}</span>
           </span>
         </p>
       )}

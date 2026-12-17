@@ -97,3 +97,9 @@ Ein eigenes Titelbild (JPG, 1200 × 675) unter `public/img/blog/covers/<slug>.jp
 ## Lizenz
 
 MIT, siehe [LICENSE.md](LICENSE.md).
+
+## Startseite auf Deutsch und Englisch
+
+Die Startseite wählt Deutsch für DE, AT und CH und Englisch für andere Länder. Nur die Startseite wird automatisch weitergeleitet; `/en` ist direkt erreichbar, Blog und bestehende Unterseiten bleiben unverändert. Der DE/EN-Schalter speichert die manuelle Wahl im funktionalen Cookie `portfolio_language`. Ist kein Land ermittelbar, entscheidet die bevorzugte Browsersprache; ohne Browserangabe bleibt die Startseite auf Deutsch.
+
+Die Länderzuordnung verwendet offline die GeoLite2-Daten von [MaxMind](https://www.maxmind.com) aus der gebündelten `geoip-country`-Abhängigkeit. Es erfolgt kein externer Dienstaufruf pro Besucher. Bei direktem Coolify-/Traefik-Ingress muss der Anwendungscontainer ausschließlich über den Proxy zugänglich sein; der Proxy ersetzt oder ergänzt den tatsächlichen Client rechts im `X-Forwarded-For`-Header. Bei einem vorgeschalteten CDN oder weiteren Proxys kann stattdessen `PORTFOLIO_COUNTRY_HEADER` gesetzt werden. Dies nur für einen vom vertrauenswürdigen Ingress überschriebenen Länder-Header aktivieren; den direkten Zugriff zum Ursprung absichern. Eine vorgeschaltete Cache-Regel muss `Cache-Control: private, no-store` für `/` und die Sprachwechsel-Redirects respektieren. Die IP-Zuordnung bleibt bei VPNs und ähnlichen Verbindungen ungenau; der Sprachschalter hat deshalb Vorrang.

@@ -1,5 +1,6 @@
 'use client';
 
+import { usePortfolioLocale } from './locale';
 import { useState } from 'react';
 import Image from 'next/image';
 import { FiArrowUpRight, FiCheck, FiCopy } from 'react-icons/fi';
@@ -11,22 +12,24 @@ const ZAP_URL = 'https://zap-hosting.com/achim';
 const COUPON = 'ZAPX-M26R79';
 
 // Preise der Serverprodukte aus der zentralen Preisdatei (src/data/hosting-prices.ts)
-const fromPrices = (id: string, name: string) => {
+const fromPrices = (id: string, name: string, en = name) => {
   const p = findProduct(id)!;
-  return { name, monthly: eur(p.monthly), lifetime: `${eur(p.lifetime)} Lifetime` };
+  return { name, en, monthly: p.monthly, lifetime: p.lifetime };
 };
 
 const PRODUCTS = [
-  fromPrices('game', 'Gameserver'),
+  fromPrices('game', 'Gameserver', 'Game server'),
   fromPrices('vserver', 'Linux vServer'),
   fromPrices('vserver', 'Windows vServer'),
-  fromPrices('vcore', 'vServer mit 4 Kernen'),
-  fromPrices('dedi', 'Dedicated Server'),
-  { name: 'TeamSpeak', monthly: '2,49 €', lifetime: '149,40 € Lifetime' },
-  { name: 'Discord-Bot', monthly: '3,29 €', lifetime: '39,48 € Lifetime' },
+  fromPrices('vcore', 'vServer mit 4 Kernen', '4-core vServer'),
+  fromPrices('dedi', 'Dedicated Server', 'Dedicated server'),
+  { name: 'TeamSpeak', en: 'TeamSpeak', monthly: 2.49, lifetime: 149.4 },
+  { name: 'Discord-Bot', en: 'Discord bot', monthly: 3.29, lifetime: 39.48 },
 ];
 
 export default function ZapHosting() {
+  const { t, locale } = usePortfolioLocale();
+  const price = (value: number) => locale === "de" ? eur(value) : new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(value);
   const [paused, setPaused] = useState(false);
   const band = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -51,7 +54,7 @@ export default function ZapHosting() {
     <Section id="zap-hosting">
       <Reveal className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4 lg:pt-3">
-          <Eyebrow>Empfehlung · Anzeige</Eyebrow>
+          <Eyebrow>{t("Empfehlung · Anzeige", "Recommendation · Advertisement")}</Eyebrow>
         </div>
 
         <div className="lg:col-span-8">
@@ -59,12 +62,10 @@ export default function ZapHosting() {
             <div className="flex flex-wrap items-start justify-between gap-6">
               <div className="max-w-xl">
                 <h2 className="text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl">
-                  Hosting, das ich selbst nutze.
+                  {t("Hosting, das ich selbst nutze.", "Hosting I use myself.")}
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted sm:text-base">
-                  Für Gameserver, vServer und Testumgebungen setze ich auf ZAP-Hosting. Für Lifetime-Pakete
-                  brauchst du zusätzlich einen aktiven ZapX Pass. Bei Dedicated Servern kommt eine laufende
-                  Gebühr pro Slot dazu.
+                  {t("Für Gameserver, vServer und Testumgebungen setze ich auf ZAP-Hosting. Für Lifetime-Pakete brauchst du zusätzlich einen aktiven ZapX Pass. Bei Dedicated Servern kommt eine laufende Gebühr pro Slot dazu.", "I use ZAP-Hosting for game servers, virtual servers and test environments. Lifetime plans also require an active ZapX Pass. Dedicated servers have an ongoing fee per slot.")}
                 </p>
               </div>
               <Image
@@ -82,11 +83,11 @@ export default function ZapHosting() {
                 type="button"
                 onClick={copy}
                 className="group inline-flex items-center gap-2 flex-wrap border border-dashed border-[#3a3a37] px-4 py-3 font-mono text-sm text-fg transition-colors duration-200 hover:border-accent"
-                aria-label={`Rabattcode ${COUPON} kopieren`}
+                aria-label={t(`Rabattcode ${COUPON} kopieren`, `Copy discount code ${COUPON}`)}
               >
                 <span className="text-faint">Code</span>
                 <span className="tracking-[0.12em]">{COUPON}</span>
-                <span className="text-accent">−20 % auf Miete</span>
+                <span className="text-accent">{t("−20 % auf Miete", "20% off rental plans")}</span>
                 {copied ? (
                   <FiCheck className="h-4 w-4 text-accent" aria-hidden="true" />
                 ) : (
@@ -99,14 +100,14 @@ export default function ZapHosting() {
                 rel="noopener noreferrer sponsored"
                 className="group inline-flex items-center gap-2 bg-fg px-5 py-3 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
               >
-                Zu ZAP-Hosting
+                {t("Zu ZAP-Hosting", "Visit ZAP-Hosting")}
                 <FiArrowUpRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
               <span className="sr-only" aria-live="polite">
-                {copied ? 'Code kopiert' : ''}
+                {copied ? t('Code kopiert', 'Code copied') : ''}
               </span>
             </div>
           </div>
@@ -114,13 +115,13 @@ export default function ZapHosting() {
       </Reveal>
 
       <div className="mt-8 flex justify-between items-center gap-3 text-xs text-muted">
-        <span>Preise · Stand {PRICES_AS_OF}</span>
+        <span>{t(`Preise · Stand ${PRICES_AS_OF}`, `Prices · As of ${PRICES_AS_OF}`)}</span>
         <button
           type="button"
           className="zapToggle py-3 hover:text-accent"
           onClick={() => setPaused((v) => !v)}
         >
-          {paused ? 'Laufband starten' : 'Laufband pausieren'}
+          {paused ? t('Laufband starten', 'Resume price ticker') : t('Laufband pausieren', 'Pause price ticker')}
         </button>
       </div>
       <div ref={band} className="zapView" data-paused={paused}>
@@ -130,13 +131,13 @@ export default function ZapHosting() {
               {PRODUCTS.map((product) => (
                 <li key={product.name}>
                   <div>
-                    <p className="text-lg font-medium">{product.name}</p>
-                    <p className="mt-1 font-mono text-xs text-muted">{product.lifetime}</p>
+                    <p className="text-lg font-medium">{t(product.name, product.en)}</p>
+                    <p className="mt-1 font-mono text-xs text-muted">{price(product.lifetime)} Lifetime</p>
                   </div>
                   <p className="font-mono text-sm whitespace-nowrap">
-                    <span className="text-muted">ab </span>
-                    {product.monthly}
-                    <span className="text-muted">/Monat</span>
+                    <span className="text-muted">{t("ab ", "From ")}</span>
+                    {price(product.monthly)}
+                    <span className="text-muted">{t("/Monat", "/month")}</span>
                   </p>
                 </li>
               ))}

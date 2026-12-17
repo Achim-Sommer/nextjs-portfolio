@@ -1,5 +1,6 @@
 'use client';
 
+import { usePortfolioLocale } from './locale';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -17,6 +18,7 @@ type Mode = 'static' | 'animated' | '3d';
  * leicht, damit das Netzwerk lebendig wirkt (dekorativ, keine echten Messwerte).
  */
 function LiveStatus({ animate }: { animate: boolean }) {
+  const { t } = usePortfolioLocale();
   const [stats, setStats] = useState({ packets: 24, latency: 12 });
 
   useEffect(() => {
@@ -40,7 +42,7 @@ function LiveStatus({ animate }: { animate: boolean }) {
         <span className="relative h-1.5 w-1.5 bg-accent" />
       </span>
       <span className="text-fg">Simulation</span>
-      <span className="tabular-nums">{stats.packets} Pakete/s</span>
+      <span className="tabular-nums">{stats.packets} {t("Pakete/s", "packets/s")}</span>
       <span className="text-faint">·</span>
       <span className="tabular-nums">{stats.latency} ms</span>
     </p>
@@ -57,6 +59,7 @@ const ASPECT = EXTENT.width / EXTENT.height;
  * als SVG da, auf Handys mit animierten Datenpaketen.
  */
 export default function NetworkDiagram() {
+  const { t, locale } = usePortfolioLocale();
   const [mode, setMode] = useState<Mode>('static');
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -94,14 +97,14 @@ export default function NetworkDiagram() {
         className="relative w-full"
         style={{ aspectRatio: `${EXTENT.width} / ${EXTENT.height}` }}
         role="img"
-        aria-label="Schematische 3D-Darstellung einer IT-Infrastruktur: Cloud-Dienste wie Microsoft 365 und Entra ID, ein Serverraum mit Firewall, Hyper-V, Docker und Backup sowie Arbeitsplätze mit Switches und WLAN."
+        aria-label={t("Schematische 3D-Darstellung einer IT-Infrastruktur: Cloud-Dienste wie Microsoft 365 und Entra ID, ein Serverraum mit Firewall, Hyper-V, Docker und Backup sowie Arbeitsplätze mit Switches und WLAN.", "3D diagram of an IT infrastructure: cloud services such as Microsoft 365 and Entra ID, a server room with a firewall, Hyper-V, Docker and backups, and workstations connected via switches and Wi-Fi.")}
       >
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${
             showScene && ready ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <NetworkFallback animated={mode === 'animated'} />
+          <NetworkFallback locale={locale} animated={mode === 'animated'} />
         </div>
 
         {showScene && (
@@ -111,7 +114,7 @@ export default function NetworkDiagram() {
             }`}
           >
             <ErrorBoundary fallback={null} onError={() => setFailed(true)}>
-              <NetworkScene reducedMotion={reducedMotion} onReady={() => setReady(true)} />
+              <NetworkScene locale={locale} reducedMotion={reducedMotion} onReady={() => setReady(true)} />
             </ErrorBoundary>
           </div>
         )}
@@ -125,7 +128,7 @@ export default function NetworkDiagram() {
           }`}
           aria-hidden={!showScene}
         >
-          Zum Drehen ziehen
+          {t("Zum Drehen ziehen", "Drag to rotate")}
         </p>
       </div>
     </div>

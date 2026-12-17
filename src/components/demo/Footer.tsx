@@ -1,4 +1,5 @@
 'use client';
+import { usePortfolioLocale } from './locale';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 
@@ -11,15 +12,16 @@ const socialLinks = [
 ];
 
 const pageLinks = [
-  { href: '/kontakt', label: 'Kontakt' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/server-ram-rechner', label: 'RAM-Rechner' },
-  { href: '/server-slot-rechner', label: 'Slot-Rechner' },
-  { href: '/impressum', label: 'Impressum' },
-  { href: '/datenschutz', label: 'Datenschutz' },
+  { href: '/kontakt', label: 'Kontakt', en: 'Contact (German)' },
+  { href: '/blog', label: 'Blog', en: 'Blog (German)' },
+  { href: '/server-ram-rechner', label: 'RAM-Rechner', en: 'RAM calculator' },
+  { href: '/server-slot-rechner', label: 'Slot-Rechner', en: 'Slot calculator' },
+  { href: '/impressum', label: 'Impressum', en: 'Legal notice' },
+  { href: '/datenschutz', label: 'Datenschutz', en: 'Privacy policy' },
 ];
 
 export default function Footer() {
+  const { t, locale } = usePortfolioLocale();
   const currentYear = new Date().getFullYear();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function Footer() {
 
   return (
     <footer ref={ref} id="footer" className="border-t border-line bg-canvas text-muted">
-      <a href="#top" className="asProcessor" aria-label="AS-Prozessor – nach oben">
+      <a href="#top" className="asProcessor" aria-label={t("AS-Prozessor – nach oben", "AS processor – back to top")}>
         <span>
           AS<b>.</b>
         </span>
@@ -57,11 +59,11 @@ export default function Footer() {
       <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <Link href="/" className="flex items-center gap-2.5 text-[15px] font-medium text-fg">
+            <Link href={locale === 'en' ? '/en' : '/'} className="flex items-center gap-2.5 text-[15px] font-medium text-fg">
               <span className="h-2 w-2 bg-accent" aria-hidden="true" />
               Achim Sommer
             </Link>
-            <p className="mt-3 text-sm">Head of IT bei amber Tech GmbH · Aachen</p>
+            <p className="mt-3 text-sm">{t("Head of IT bei amber Tech GmbH · Aachen", "Head of IT at amber Tech GmbH · Aachen")}</p>
             <a
               href="mailto:dev@achimsommer.com"
               className="mt-1 inline-block text-sm transition-colors duration-200 hover:text-fg"
@@ -88,8 +90,8 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {pageLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition-colors duration-200 hover:text-accent">
-                    {link.label}
+                  <Link href={link.href} hrefLang="de" className="transition-colors duration-200 hover:text-accent">
+                    {t(link.label, link.en)}
                   </Link>
                 </li>
               ))}
