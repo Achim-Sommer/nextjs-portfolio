@@ -119,7 +119,7 @@ function barcode(ctx: Ctx, text: string, x: number, y: number, w: number, h: num
 
 const PAD = 52;
 
-export function drawFront(canvas: HTMLCanvasElement, fonts: BadgeFonts) {
+export function drawFront(canvas: HTMLCanvasElement, fonts: BadgeFonts, locale: "de" | "en" = "de") {
   const { ctx, w } = setup(canvas);
   cardBase(ctx, w, CARD_TEXTURE.height);
   ctx.textBaseline = 'alphabetic';
@@ -129,7 +129,7 @@ export function drawFront(canvas: HTMLCanvasElement, fonts: BadgeFonts) {
   ctx.font = `400 30px ${fonts.mono}`;
   spacing(ctx, 3);
   ctx.fillStyle = COLORS.muted;
-  ctx.fillText('AUSWEIS', PAD, 128);
+  ctx.fillText(locale === 'en' ? "ID BADGE" : 'AUSWEIS', PAD, 128);
   ctx.textAlign = 'right';
   ctx.fillText('AS-2018', w - PAD, 128);
   ctx.fillStyle = COLORS.line;
@@ -183,12 +183,12 @@ export function drawFront(canvas: HTMLCanvasElement, fonts: BadgeFonts) {
   ctx.font = `400 34px ${fonts.sans}`;
   ctx.fillText('Aachen, DE', PAD, 770);
   ctx.textAlign = 'right';
-  ctx.fillText('seit 2018', w - PAD, 770);
+  ctx.fillText(locale === 'en' ? "since 2018" : 'seit 2018', w - PAD, 770);
 
   barcode(ctx, 'achimsommer.com', PAD, 808, w - PAD * 2, 60);
 }
 
-export function drawBack(canvas: HTMLCanvasElement, fonts: BadgeFonts) {
+export function drawBack(canvas: HTMLCanvasElement, fonts: BadgeFonts, locale: "de" | "en" = "de") {
   const { ctx, w, h } = setup(canvas);
   cardBase(ctx, w, h);
   ctx.textAlign = 'left';
@@ -196,19 +196,19 @@ export function drawBack(canvas: HTMLCanvasElement, fonts: BadgeFonts) {
   ctx.font = `400 30px ${fonts.mono}`;
   spacing(ctx, 3);
   ctx.fillStyle = COLORS.muted;
-  ctx.fillText('RÜCKSEITE', PAD, 128);
+  ctx.fillText(locale === 'en' ? "REVERSE" : 'RÜCKSEITE', PAD, 128);
   ctx.fillStyle = COLORS.line;
   ctx.fillRect(PAD, 150, w - PAD * 2, 2);
 
   ctx.fillStyle = COLORS.fg;
   ctx.font = `500 84px ${fonts.sans}`;
   spacing(ctx, -3);
-  ctx.fillText('Gefunden?', PAD - 3, 300);
+  ctx.fillText(locale === 'en' ? "Found?" : 'Gefunden?', PAD - 3, 300);
 
   ctx.font = `400 38px ${fonts.sans}`;
   spacing(ctx, 0);
   ctx.fillStyle = COLORS.muted;
-  ctx.fillText('Bitte zurück an', PAD, 380);
+  ctx.fillText(locale === 'en' ? "Please return to" : 'Bitte zurück an', PAD, 380);
   ctx.fillStyle = COLORS.fg;
   ctx.fillText('dev@achimsommer.com', PAD, 432);
 

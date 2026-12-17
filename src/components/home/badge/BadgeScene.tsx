@@ -260,7 +260,7 @@ function cardShape() {
   return shape;
 }
 
-function useBadgeAssets(fonts: BadgeFonts) {
+function useBadgeAssets(fonts: BadgeFonts, locale: "de" | "en") {
   const assets = useMemo(() => {
     const make = (draw: (c: HTMLCanvasElement, f: BadgeFonts) => void, anisotropy = 4) => {
       const canvas = document.createElement('canvas');
@@ -271,8 +271,8 @@ function useBadgeAssets(fonts: BadgeFonts) {
       return texture;
     };
 
-    const front = make(drawFront);
-    const back = make(drawBack);
+    const front = make((c, f) => drawFront(c, f, locale));
+    const back = make((c, f) => drawBack(c, f, locale));
     const strap = make(drawStrap, 2);
     const holoMask = make((c) => drawHoloMask(c), 4);
     holoMask.colorSpace = THREE.NoColorSpace;
@@ -344,7 +344,7 @@ function useBadgeAssets(fonts: BadgeFonts) {
     };
 
     return { front, back, strap, holoMask, holoRainbow, body, face, ribbon, materials };
-  }, [fonts]);
+  }, [fonts, locale]);
 
   // GPU-Speicher freigeben, wenn die Szene verschwindet
   useEffect(
@@ -387,6 +387,7 @@ function Environment() {
 
 interface LanyardProps {
   fonts: BadgeFonts;
+  locale: "de" | "en";
   /** Zusätzliche Breite der Zeichenfläche rechts neben der eigenen Spalte (Pixel) */
   extraRight: number;
   /** Element, das die Zeigerereignisse liefert, wenn die Fläche über dem Text liegt */
@@ -405,6 +406,7 @@ interface LanyardProps {
 
 function Lanyard({
   fonts,
+  locale,
   extraRight,
   source,
   reducedMotion,
@@ -416,7 +418,7 @@ function Lanyard({
   onFirstFrame,
   setCursor,
 }: LanyardProps) {
-  const assets = useBadgeAssets(fonts);
+  const assets = useBadgeAssets(fonts, locale);
   const sim = useMemo(() => createSim(), []);
   const card = useRef<THREE.Group>(null!);
   const firstFrame = useRef(true);
@@ -830,6 +832,7 @@ export default function BadgeScene({
   onTap,
   extraRight = 0,
   eventSource = null,
+  locale = "de",
 }: {
   reducedMotion: boolean;
   flipSignal: number;
@@ -839,6 +842,7 @@ export default function BadgeScene({
   extraRight?: number;
   /** Desktop: Zeigerereignisse kommen von diesem Element, die Fläche selbst lässt sie durch */
   eventSource?: HTMLElement | null;
+  locale?: "de" | "en";
 }) {
   const container = useRef<HTMLDivElement>(null);
   const [fonts, setFonts] = useState<BadgeFonts | null>(null);
@@ -933,6 +937,7 @@ export default function BadgeScene({
           <Environment />
           <Lanyard
             fonts={fonts}
+            locale={locale}
             extraRight={extraRight}
             source={eventSource}
             reducedMotion={reducedMotion}

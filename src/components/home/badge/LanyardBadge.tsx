@@ -50,7 +50,7 @@ const WIDE_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
  * Ausweis am Umhängeband. Die 3D-Szene lädt, kurz bevor der Bereich ins Bild
  * scrollt, und löst die statische Karte erst ab, wenn ihr erstes Bild steht.
  */
-export default function LanyardBadge({ className = '' }: { className?: string }) {
+export default function LanyardBadge({ className = '', locale = 'de' }: { className?: string; locale?: 'de' | 'en' }) {
   const ref = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
@@ -126,7 +126,9 @@ export default function LanyardBadge({ className = '' }: { className?: string })
       <span
         role="img"
         className="sr-only"
-        aria-label="Ausweis von Achim Sommer, Head of IT, Aachen, seit 2018, an einem orangefarbenen Umhängeband. Auf der Rückseite steht: Gefunden? Bitte zurück an dev@achimsommer.com."
+        aria-label={locale === 'en'
+          ? 'ID badge on an orange lanyard: Achim Sommer, Head of IT, Aachen, since 2018. The back reads: Found? Please return to dev@achimsommer.com.'
+          : 'Ausweis von Achim Sommer, Head of IT, Aachen, seit 2018, an einem orangefarbenen Umhängeband. Auf der Rückseite steht: Gefunden? Bitte zurück an dev@achimsommer.com.'}
       />
       {!interactive && (
         <div className="absolute inset-0" style={maskStyle(MASK)}>
@@ -146,6 +148,7 @@ export default function LanyardBadge({ className = '' }: { className?: string })
             }}
           >
             <BadgeScene
+              locale={locale}
               key={wide ? 'wide' : 'narrow'}
               reducedMotion={reducedMotion}
               flipSignal={flipSignal}
@@ -165,7 +168,7 @@ export default function LanyardBadge({ className = '' }: { className?: string })
           role="status"
         >
           <span className="mr-2 inline-block h-1.5 w-1.5 bg-accent align-middle" aria-hidden="true" />
-          Zugang gewährt
+          {locale === 'en' ? 'Access granted' : 'Zugang gewährt'}
         </div>
       )}
 
@@ -175,7 +178,7 @@ export default function LanyardBadge({ className = '' }: { className?: string })
           onClick={() => setFlipSignal((n) => n + 1)}
           className="sr-only left-1/2 top-[calc(100%-2.5rem)] -translate-x-1/2 border border-[#2e2e2c] bg-canvas font-mono text-[11px] uppercase tracking-[0.14em] text-fg focus:not-sr-only focus:absolute focus:whitespace-nowrap focus:px-3 focus:py-1.5"
         >
-          Ausweis umdrehen
+          {locale === 'en' ? 'Flip badge' : 'Ausweis umdrehen'}
         </button>
       )}
     </div>

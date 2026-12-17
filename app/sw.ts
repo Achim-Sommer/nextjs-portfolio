@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { defaultCache } from '@serwist/next/worker';
 import type { PrecacheEntry, SerwistGlobalConfig } from 'serwist';
-import { Serwist } from 'serwist';
+import { NetworkOnly, Serwist } from 'serwist';
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -20,7 +20,14 @@ const serwist = new Serwist({
   // defaultCache deckt ab, was vorher als runtimeCaching von Hand in der
   // next.config gepflegt wurde (Fonts, Bilder, next-image, next-data, JS,
   // CSS, Audio) und zusaetzlich Videos, API- und Cross-Origin-Requests.
-  runtimeCaching: defaultCache,
+  runtimeCaching: [
+    {
+      // Keine länderabhängigen HTML-Antworten oder Weiterleitungen in der PWA speichern.
+      matcher: ({ url }) => url.origin === self.location.origin && url.pathname === '/',
+      handler: new NetworkOnly(),
+    },
+    ...defaultCache,
+  ],
   fallbacks: {
     entries: [
       {

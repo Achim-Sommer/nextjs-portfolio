@@ -53,6 +53,7 @@ const withSerwist = withSerwistInit({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ['geoip-country'],
   images: {
     remotePatterns: [
       {
@@ -74,6 +75,7 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   experimental: {
+    globalNotFound: true,
     optimizeCss: true,
     optimizePackageImports: [
       'react-icons',

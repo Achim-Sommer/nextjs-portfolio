@@ -19,6 +19,11 @@ const staticPages: PageConfig[] = [
     changefreq: 'weekly',
   },
   {
+    path: '/en',
+    priority: 1.0,
+    changefreq: 'weekly',
+  },
+  {
     path: '/blog',
     priority: 0.9,
     changefreq: 'daily',

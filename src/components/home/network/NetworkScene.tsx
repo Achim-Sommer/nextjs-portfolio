@@ -23,6 +23,7 @@ import {
   nodeTop,
   seededRandom,
 } from './data';
+import { networkLabel } from './data';
 
 const AUTO_SPEED = 0.06; // Bogenmaß pro Sekunde
 const PACKET_COUNT = 28;
@@ -357,9 +358,11 @@ function FrameDriver({ fps }: { fps: number }) {
 export default function NetworkScene({
   reducedMotion,
   onReady,
+  locale = "de",
 }: {
   reducedMotion: boolean;
   onReady: () => void;
+  locale?: "de" | "en";
 }) {
   const container = useRef<HTMLDivElement>(null);
   const shared = useRef<Shared>({ angle: 0, velocity: 0, dragging: false, labels: {} });
@@ -449,7 +452,7 @@ export default function NetworkScene({
             className="absolute left-0 top-0"
           >
             <span className="absolute translate-y-2 whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-faint">
-              <span className="text-accent">0{i + 1}</span> {layer.title}
+              <span className="text-accent">0{i + 1}</span> {networkLabel(layer.title, locale)}
             </span>
           </div>
         ))}
@@ -470,10 +473,10 @@ export default function NetworkScene({
                   active ? 'text-fg' : node.pinned ? 'text-muted' : 'text-transparent'
                 }`}
               >
-                <span className="block text-[10px] tracking-[0.08em]">{node.label}</span>
+                <span className="block text-[10px] tracking-[0.08em]">{networkLabel(node.label ?? "", locale)}</span>
                 {active && node.detail && (
                   <span className="block pt-0.5 text-[10px] normal-case tracking-normal text-accent">
-                    {node.detail}
+                    {networkLabel(node.detail, locale)}
                   </span>
                 )}
               </span>

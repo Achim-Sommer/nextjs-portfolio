@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const CookieBanner = () => {
+const CookieBanner = ({ locale = 'de' }: { locale?: 'de' | 'en' }) => {
+  const english = locale === 'en';
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
@@ -37,16 +38,16 @@ const CookieBanner = () => {
           className="fixed inset-x-4 bottom-4 z-50 sm:left-6 sm:right-auto sm:bottom-6 sm:max-w-md"
           role="dialog"
           aria-modal="false"
-          aria-label="Cookie-Einstellungen"
+          aria-label={english ? 'Cookie preferences' : 'Cookie-Einstellungen'}
         >
           <div className="border border-[#2a2a28] bg-surface/95 p-4 text-[13px] text-muted shadow-2xl shadow-black/40 backdrop-blur-md sm:p-5 sm:text-sm">
             <p className="leading-relaxed">
-              Diese Website verwendet Cookies für eine optimale Nutzererfahrung. Mehr dazu in der{' '}
+              {english ? 'This website uses cookies to improve your experience. Learn more in the' : 'Diese Website verwendet Cookies für eine optimale Nutzererfahrung. Mehr dazu in der'}{' '}
               <Link
                 href="/datenschutz"
                 className="text-fg underline decoration-[#3a3a37] underline-offset-4 hover:decoration-accent"
               >
-                Datenschutzerklärung
+                {english ? 'privacy policy (German)' : 'Datenschutzerklärung'}
               </Link>
               .
             </p>
@@ -56,14 +57,14 @@ const CookieBanner = () => {
                 onClick={handleAccept}
                 className="bg-fg px-4 py-2 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
               >
-                Akzeptieren
+                {english ? 'Accept' : 'Akzeptieren'}
               </button>
               <button
                 type="button"
                 onClick={handleDecline}
                 className="border border-[#2e2e2c] px-4 py-2 text-sm text-fg transition-colors duration-200 hover:border-fg"
               >
-                Ablehnen
+                {english ? 'Decline' : 'Ablehnen'}
               </button>
             </div>
           </div>

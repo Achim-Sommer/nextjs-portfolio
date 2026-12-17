@@ -100,6 +100,26 @@ export const NODES: NetNode[] = [
   ...clientsB,
 ];
 
+const networkLabelsEn: Readonly<Record<string, string>> = {
+  Serverraum: 'Server room',
+  Arbeitsplätze: 'Workstations',
+  'Identitäten und Zugriffe': 'Identity and access',
+  'Jira und Confluence': 'Jira and Confluence',
+  'Code und Deployments': 'Code and deployments',
+  'Geräte und Richtlinien': 'Devices and policies',
+  'Perimeter und VPN': 'Perimeter and VPN',
+  'Virtualisierung, AD-Sync': 'Virtualization, AD sync',
+  'Snapshots und Offsite-Kopie': 'Snapshots and off-site copies',
+  'Container-Plattform': 'Container platform',
+  'Etage 1': 'Floor 1',
+  'Etage 2': 'Floor 2',
+  WLAN: 'Wi-Fi',
+};
+
+export function networkLabel(value: string, locale: 'de' | 'en') {
+  return locale === 'en' ? (networkLabelsEn[value] ?? value) : value;
+}
+
 export const LINKS: [string, string][] = [
   // Identität als Drehscheibe der Cloud-Dienste
   ['entra', 'm365'],
