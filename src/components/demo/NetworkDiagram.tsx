@@ -88,7 +88,7 @@ export default function NetworkDiagram() {
     <div
       data-network-diagram
       className="ml-auto"
-      style={{ maxWidth: `calc((100svh - 14rem) * ${ASPECT.toFixed(4)})` }}
+      style={{ maxWidth: `calc((100svh - var(--hero-network-reserved-height, 14rem)) * ${ASPECT.toFixed(4)})` }}
     >
       <div
         className="relative w-full"

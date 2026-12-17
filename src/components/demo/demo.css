@@ -547,3 +547,35 @@
     padding-block: 5rem;
   }
 }
+
+/* Keep portrait and the existing desktop grid unchanged. Only the gap
+   between those layouts needs a two-column hero on touch screens. */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .demo3 .hero-layout {
+    --hero-network-reserved-height: 7rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(1rem, 3vw, 2rem);
+    padding-block: 1rem 1.25rem;
+  }
+
+  .demo3 .hero-copy h1 {
+    margin-top: 0.875rem;
+    font-size: clamp(2.5rem, 11svh, 3.75rem);
+  }
+
+  .demo3 .hero-role {
+    margin-top: 0.75rem;
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .demo3 .hero-intro {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .demo3 .hero-actions {
+    margin-top: 0.875rem;
+  }
+}

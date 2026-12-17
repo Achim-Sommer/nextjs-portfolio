@@ -24,8 +24,8 @@ const rise = (ms: number) => ({ animationDelay: `${ms}ms` });
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-16">
-      <Container className="grid items-center gap-y-5 pb-8 pt-8 sm:pt-20 lg:min-h-[calc(100svh-4rem-7rem)] lg:grid-cols-12 lg:gap-x-10 lg:pb-10 lg:pt-10">
-        <div className="relative z-10 lg:col-span-6 xl:col-span-5">
+      <Container className="hero-layout grid items-center gap-y-5 pb-8 pt-8 sm:pt-20 lg:min-h-[calc(100svh-4rem-7rem)] lg:grid-cols-12 lg:gap-x-10 lg:pb-10 lg:pt-10">
+        <div className="hero-copy relative z-10 lg:col-span-6 xl:col-span-5">
           <p
             className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted motion-safe:animate-rise sm:tracking-[0.16em]"
             style={rise(0)}
@@ -39,14 +39,14 @@ export default function Hero() {
             <br />
             Sommer<span className="text-accent">.</span>
           </h1>
-          <p className="mt-7 text-xl sm:text-2xl tracking-tight text-fg">
+          <p className="hero-role mt-7 text-xl sm:text-2xl tracking-tight text-fg">
             Head of IT <span className="text-accent">&amp;</span> Software Developer
           </p>
-          <p className="mt-4 max-w-[29rem] text-base sm:text-lg leading-relaxed text-muted">
+          <p className="hero-intro mt-4 max-w-[29rem] text-base sm:text-lg leading-relaxed text-muted">
             Ich leite die IT eines KI-Startups in Aachen. Seit 2018 entwickle ich außerdem Web-Apps, Spiele
             und Tools für den Serverbetrieb.
           </p>
-          <div className="mt-7 flex flex-wrap gap-2 motion-safe:animate-rise" style={rise(220)}>
+          <div className="hero-actions mt-7 flex flex-wrap gap-2 motion-safe:animate-rise" style={rise(220)}>
             <Link
               href="#kontakt"
               className="group inline-flex flex-1 sm:flex-none justify-center items-center gap-2 bg-fg px-2 py-3 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent sm:px-5"
