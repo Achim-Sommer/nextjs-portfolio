@@ -81,7 +81,7 @@ featured: false
 <BreakEvenChart initial="vserver" />
 ```
 
-Das erste `<Figure>` eines Artikels wird beim Build automatisch zum Vorschaubild für Google und soziale Netzwerke (`scripts/og-from-diagrams.mjs`). Preise für Break-even-Diagramm und Tabellen stehen zentral in `src/data/hosting-prices.ts`.
+Ein eigenes Titelbild (JPG, 1200 × 675) unter `public/img/blog/covers/<slug>.jpg` erscheint im Artikel, auf der Startseite und in Link-Vorschauen. Ohne Titelbild nutzt die Seite das beim Build erzeugte Diagrammbild (`ogDiagram` oder das erste `<Figure>`), sofern vorhanden. Andernfalls erzeugt `/api/og` ein neutrales Bild mit dem Artikeltitel. Preise für Break-even-Diagramm und Tabellen stehen zentral in `src/data/hosting-prices.ts`.
 
 ## Scripts
 

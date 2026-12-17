@@ -10,7 +10,8 @@ import { getRelatedPosts, getTagLinks, toDateString, BlogListItem } from '../../
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArticleShare } from '@/components/ui/article-share';
-import { ogImageUrl } from '@/lib/og-image';
+import { getBlogImages } from '../../lib/blog-images';
+import Image from 'next/image';
 import Head from 'next/head';
 import { generateNextSeo } from 'next-seo/pages';
 import { jsonLd, personRef, SITE_URL, WEBSITE_ID } from '@/lib/schema';
@@ -53,8 +54,7 @@ interface BlogPostProps {
   tagLinks: { name: string; href: string | null }[];
   /** Erstes Bild im Artikel (absolute URL) für die strukturierten Daten */
   leadImage: string | null;
-  /** Vorschaubild aus dem Diagramm (scripts/og-from-diagrams.mjs), sonst das generierte Titelbild */
-  diagramOg: string | null;
+  images: ReturnType<typeof getBlogImages>;
 }
 
 interface IParams extends ParsedUrlQuery {
@@ -85,12 +85,12 @@ const components = {
 const formatDate = (value: string) =>
   new Date(value).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
 
-export default function BlogPost({ frontMatter, mdxSource, slug, relatedPosts, tagLinks, leadImage, diagramOg }: BlogPostProps) {
+export default function BlogPost({ frontMatter, mdxSource, slug, relatedPosts, tagLinks, leadImage, images }: BlogPostProps) {
   const router = useRouter();
   const siteUrl = SITE_URL;
   // Kanonische URL ohne Query-Parameter (utm_* usw.)
   const currentUrl = `${siteUrl}/blog/${slug}`;
-  const ogImage = diagramOg ?? ogImageUrl({ title: frontMatter.title, baseUrl: siteUrl });
+  const ogImage = new URL(images.preview, siteUrl).href;
   const modified = frontMatter.lastModified || frontMatter.date;
   const wasUpdated = modified !== frontMatter.date;
 
@@ -126,9 +126,9 @@ export default function BlogPost({ frontMatter, mdxSource, slug, relatedPosts, t
               {
                 url: ogImage,
                 width: 1200,
-                height: 630,
+                height: images.height,
                 alt: frontMatter.title,
-                type: diagramOg ? 'image/jpeg' : 'image/png',
+                type: images.contentType,
               },
             ],
             siteName: 'Achim Sommer Blog',
@@ -242,6 +242,16 @@ export default function BlogPost({ frontMatter, mdxSource, slug, relatedPosts, t
                   </li>
                 ))}
               </ul>
+            )}
+            {images.cover && (
+              <Image
+                src={images.cover}
+                alt=""
+                width={1200}
+                height={images.height}
+                sizes="(max-width: 768px) 100vw, 896px"
+                className="mt-8 h-auto w-full max-w-4xl border border-line"
+              />
             )}
           </Container>
         </header>
@@ -357,9 +367,7 @@ export const getStaticProps: GetStaticProps<BlogPostProps, IParams> = async ({ p
         relatedPosts,
         tagLinks: getTagLinks(frontMatter.tags || []),
         leadImage: firstFigure ? `${SITE_URL}${firstFigure[1]}` : null,
-        diagramOg: fs.existsSync(path.join(process.cwd(), 'public/img/og', `${slug}.jpg`))
-          ? `${SITE_URL}/img/og/${slug}.jpg`
-          : null,
+        images: getBlogImages(slug, frontMatter.title),
       },
       revalidate: 3600 // Revalidiere jede Stunde
     };

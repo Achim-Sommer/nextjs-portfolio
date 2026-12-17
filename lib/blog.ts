@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { getBlogImages } from './blog-images';
 import { BLOG_TAGS, MIN_POSTS_PER_TAG, findTagByName, type BlogTag } from './blog-tags';
 
 export type BlogFrontmatter = {
@@ -56,8 +57,13 @@ export function getAllPosts(): BlogListItem[] {
   );
 }
 
-export function getLatestPosts(limit = 3): BlogListItem[] {
-  return getAllPosts().slice(0, limit);
+export type LatestBlogPost = BlogListItem & { previewImage: string; previewHeight: number };
+
+export function getLatestPosts(limit = 3): LatestBlogPost[] {
+  return getAllPosts().slice(0, limit).map((post) => {
+    const { preview, height } = getBlogImages(post.slug, post.frontmatter.title);
+    return { ...post, previewImage: preview, previewHeight: height };
+  });
 }
 
 export function getRelatedPosts(tags: string[] = [], slug?: string, limit = 3): BlogListItem[] {
