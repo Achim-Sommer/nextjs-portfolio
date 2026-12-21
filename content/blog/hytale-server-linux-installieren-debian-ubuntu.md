@@ -15,7 +15,7 @@ Wenn du deinen Hytale-Server **selbst hosten** willst (vServer/VPS/Rootserver), 
 
 Wenn du lieber **ohne Linux-Setup** sofort loslegen willst, geht es in Minuten per Hosting:
 
-<ZapHostingCta href="https://zap-hosting.com/hytale" buttonText="Hytale Server jetzt mieten" />
+<ZapHostingCta href="https://zap-hosting.com/ref/hytale" buttonText="Hytale Server jetzt mieten" />
 
 ## Video-Anleitung
 
@@ -231,4 +231,4 @@ Wenn du langfristig hosten willst und monatliche Kosten vermeiden möchtest, sch
 
 ---
 
-<ZapHostingCta href="https://zap-hosting.com/hytale" buttonText="Hytale Server in Minuten starten" />
+<ZapHostingCta href="https://zap-hosting.com/ref/hytale" buttonText="Hytale Server in Minuten starten" />

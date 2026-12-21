@@ -68,7 +68,7 @@ Im Checkout entscheidest du, ob du mietest oder die Lifetime-Option nimmst (mehr
 
 Nach der Bestellung wird der Server in der Regel automatisch eingerichtet. Sobald er bereit ist, bekommst du Zugang zum Panel und zu den Serverdaten.
 
-<ZapHostingCta href="https://zap-hosting.com/hytale" buttonText="Hytale Server jetzt mieten" />
+<ZapHostingCta href="https://zap-hosting.com/ref/hytale" buttonText="Hytale Server jetzt mieten" />
 
 ## Wichtige Einstellungen nach der Bestellung
 
@@ -149,7 +149,7 @@ Mit dem Rechner kannst du es für dein Paket direkt ausprobieren: Trag den Preis
 
 Meine Empfehlung: erst mieten und auf Lifetime wechseln, sobald klar ist, dass ihr langfristig bleibt.
 
-<ZapHostingCta href="https://zap-hosting.com/hytale" title="Hytale Server als Lifetime-Server" description="Server einmal bezahlen, laufend nur der ZapX Pass. Aktuelle Preise und Bedingungen findest du direkt bei ZAP-Hosting." couponCode="" buttonText="Lifetime-Option prüfen" />
+<ZapHostingCta href="https://zap-hosting.com/ref/hytale" title="Hytale Server als Lifetime-Server" description="Server einmal bezahlen, laufend nur der ZapX Pass. Aktuelle Preise und Bedingungen findest du direkt bei ZAP-Hosting." couponCode="" buttonText="Lifetime-Option prüfen" />
 
 ## Häufige Fragen
 
