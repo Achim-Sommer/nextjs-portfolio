@@ -56,7 +56,7 @@ export default function Footer() {
           AS<b>.</b>
         </span>
       </a>
-      <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8">
+      <div className="portfolio-shell mx-auto max-w-[1320px] px-5 py-14 sm:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <Link href={locale === 'en' ? '/en' : '/'} className="flex items-center gap-2.5 text-[15px] font-medium text-fg">

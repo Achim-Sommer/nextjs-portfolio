@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 /** Einheitliche Seitenbreite und Ränder der Startseite */
 export function Container({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`portfolio-shell mx-auto w-full max-w-[1320px] px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
 /** Dezentes Einblenden beim Scrollen, einmalig */

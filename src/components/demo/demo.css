@@ -579,3 +579,66 @@
     margin-top: 0.875rem;
   }
 }
+
+/* Large desktop viewports: use the screen without stretching body copy.
+   The same width anchors the header, sections, footer and progress rail.
+   CSS viewport pixels account for Windows display scaling / browser zoom.
+   Touch layouts and the existing 16:10 laptop layout remain unchanged. */
+@media (min-width: 1800px) and (min-aspect-ratio: 17/10) and (hover: hover) and (pointer: fine) {
+  .portfolio-preview {
+    --portfolio-shell-width: min(88vw, 2720px);
+    --portfolio-shell-padding: clamp(2rem, 2.4vw, 4rem);
+  }
+
+  .portfolio-preview .portfolio-shell {
+    max-width: var(--portfolio-shell-width);
+    padding-inline: var(--portfolio-shell-padding);
+  }
+
+  .portfolio-preview .wireAS {
+    left: max(12px, calc((100vw - var(--portfolio-shell-width) - 70px) / 2));
+  }
+
+  .demo3 .hero-layout {
+    column-gap: clamp(2.5rem, 3vw, 5rem);
+    padding-block: 1.25rem;
+  }
+
+  .demo3 .hero-copy h1 {
+    font-size: clamp(7.25rem, min(7.4vw, 16svh), 13rem);
+  }
+
+  .demo3 .hero-role {
+    font-size: clamp(1.5rem, 1.45vw, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .demo3 .hero-intro {
+    font-size: clamp(1.125rem, 1.1vw, 1.625rem);
+    line-height: 1.55;
+    max-width: 46ch;
+  }
+
+  .demo3 .hero-actions a {
+    font-size: clamp(0.875rem, 0.85vw, 1.25rem);
+    padding: 0.9em 1.5em;
+  }
+
+  /* Keep the network's height limit and aspect ratio in place even on
+     a wide but short browser window; center it inside its larger column. */
+  .demo3 .hero-layout [data-network-diagram] {
+    margin-inline: auto;
+  }
+
+  .demo3 > section:not(#top) h2 {
+    font-size: clamp(3rem, 2.7vw, 4.5rem);
+    max-width: 26ch;
+  }
+
+  /* Existing two-/three-column cards benefit from the extra width; only
+     their prose gets a readable line-length cap. */
+  .demo3 #blog li a span[lang] > span:last-child,
+  .demo3 #studium article p:last-child {
+    max-width: 65ch;
+  }
+}

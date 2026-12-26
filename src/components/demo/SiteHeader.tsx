@@ -49,7 +49,7 @@ export default function SiteHeader({ base = '' }: { base?: string }) {
         solid ? 'border-b border-line bg-canvas/85 backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 sm:px-8">
+      <div className="portfolio-shell mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 sm:px-8">
         <Link
           href="#top"
           className="group flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-fg"
@@ -114,7 +114,7 @@ export default function SiteHeader({ base = '' }: { base?: string }) {
 
       {open && (
         <nav id="mobile-nav" aria-label={t("Hauptnavigation", "Main navigation")} className="border-t border-line lg:hidden">
-          <ul className="mx-auto max-w-[1320px] px-5 py-4 sm:px-8">
+          <ul className="portfolio-shell mx-auto max-w-[1320px] px-5 py-4 sm:px-8">
             {[...nav, { label: 'Kontakt', en: 'Contact', href: '#kontakt' }].map((item, i) => (
               <li key={item.href} className="border-b border-line last:border-0">
                 <Link
