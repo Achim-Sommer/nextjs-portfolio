@@ -51,7 +51,7 @@ Noch wichtig: Die Rechnung nutzt die unvergünstigte Miete. Bei einem angenommen
 - **TeamSpeak und Discord-Bots:** auch diese Hosting-Produkte können laut Anbieter in Raten als Lifetime-Paket erworben werden.
 - **Dedicated Server:** sind von der neuen Ratenoption derzeit ausgeschlossen. Für eine physische Maschine gelten andere Regeln.
 
-Es geht hier um ein Nutzungsrecht für ein Hosting-Paket, nicht um eine Servermaschine, die du geliefert bekommst. Wenn du Hardware für zu Hause oder für dein Unternehmen in Raten kaufen möchtest, vergleiche stattdessen Anschaffungs- und Finanzierungskosten, Strom sowie Wartung und beim Hosting im Rechenzentrum auch die Stellplatz- und Betriebskosten.
+Es geht hier um ein Nutzungsrecht für ein Hosting-Paket, nicht um eine Servermaschine, die du geliefert bekommst. Wenn du Hardware für zu Hause oder für dein Unternehmen in Raten kaufen möchtest, vergleiche stattdessen Anschaffungs- und Finanzierungskosten, Strom sowie Wartung und beim Hosting im Rechenzentrum auch die Stellplatz- und Betriebskosten. Der [Kostenrechner für einen Heimserver im Vergleich zur Miete](/blog/server-zuhause-oder-mieten) hilft dir bei der Entscheidung.
 
 Wie viel Leistung du wirklich brauchst, kannst du vor der Bestellung mit meinem [Server RAM-Rechner](/server-ram-rechner) abschätzen.
 
@@ -69,7 +69,7 @@ Während der Ratenphase sind laut Produktankündigung Paket-, Standortwechsel un
 
 ## Was passiert bei Kündigung vor der letzten Rate?
 
-Wenn dein Projekt früher endet, musst du laut Anbieter nicht alle offenen Raten begleichen. Allerdings hast du dann noch kein Lifetime-Paket. Die schon geleisteten Zahlungen werden nach den Vertragsregeln auf die Nutzungsdauer zum regulären Mietpreis angerechnet, mindestens 30 Tage pro bereits gezahlter Rate. Nach dieser Nutzungsdauer endet der Serververtrag. Prüfe das Enddatum im Kundenkonto und sichere deine Daten rechtzeitig außerhalb des Servers.
+Wenn dein Projekt früher endet, musst du laut Anbieter nicht alle offenen Raten begleichen. Allerdings hast du dann noch kein Lifetime-Paket. Die schon geleisteten Zahlungen werden nach den Vertragsregeln auf die Nutzungsdauer zum regulären Mietpreis angerechnet, mindestens 30 Tage pro bereits gezahlter Rate. Die umgerechnete Nutzungsdauer beginnt bei der Bestellung, nicht erst bei der Kündigung. Bei einer Umstellung eines laufenden Mietservers wird noch nicht verbrauchte, vorausbezahlte Mietzeit laut AGB zusätzlich berücksichtigt. Nach Ablauf der Nutzungsdauer endet der Serververtrag. Prüfe das Enddatum im Kundenkonto und sichere deine Daten rechtzeitig außerhalb des Servers.
 
 Das ist etwas anderes als eine vollständige Erstattung bereits gezahlter Raten. Die genaue Regelung steht in den [Vertragsbedingungen](https://zap-hosting.com/de/terms). Wenn du nicht sicher bist, wie lange du den Server brauchst, ist klassische Miete meist die unkompliziertere Variante.
 
@@ -97,11 +97,11 @@ Nein. Die beschriebene Ratenvariante gilt für unterstützte Gameserver, vServer
 
 ### Ist der ZapX Pass in der Rate enthalten?
 
-Nein. Er wird separat für das Konto bezahlt. Hast du bereits einen Pass mit freiem Slot, musst du nicht automatisch einen weiteren Pass kaufen. Brauchst du eine höhere Stufe, gehört der Mehrpreis in deine Rechnung.
+Nein. Er wird separat für das Konto bezahlt. Hast du bereits einen Pass mit freiem Slot, musst du nicht automatisch einen weiteren Pass kaufen. Brauchst du eine höhere Stufe, gehört der Mehrpreis in deine Rechnung. Welche Stufe wie viele Server abdeckt, erfährst du im [ZapX-Pass-Vergleich](/blog/zapx-pass).
 
 ### Kann ich vorzeitig kündigen?
 
-Ja, laut Anbieter ist ein Ausstieg aus der Ratenphase möglich. Die bis dahin bezahlten Raten werden auf die verbleibende Mietlaufzeit angerechnet. Ohne die letzte Rate entsteht kein Lifetime-Nutzungsrecht.
+Ja, laut Anbieter ist ein Ausstieg aus der Ratenphase möglich. Gezahlte Raten werden zum regulären Mietpreis in Nutzungszeit umgerechnet. Diese Zeit läuft ab Bestellung, nicht ab Kündigung, und beträgt mindestens 30 Tage je bezahlter Rate. Das genaue Enddatum steht im Kundenkonto. Ohne die letzte Rate entsteht kein Lifetime-Nutzungsrecht.
 
 ### Lohnt sich Ratenzahlung im Vergleich zur Einmalzahlung?
 

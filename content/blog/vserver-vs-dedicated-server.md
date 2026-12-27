@@ -106,7 +106,7 @@ Wann sich der Kauf statt der Miete rechnet, zeigt das Diagramm. Wähle den Serve
 
 <BreakEvenChart initial="vserver" only="vserver,vcore,dedi" />
 
-Ausführliche Break-even-Tabellen, die Stufen des ZapX Pass und eine Checkliste für den Kauf findest du im Artikel [Server kaufen statt mieten: Lifetime-Rechner](/blog/zap-hosting-lifetime). Wer die Einmalzahlung verteilen möchte, findet die Kosten der neuen Option im Vergleich [Server auf Raten kaufen](/blog/server-auf-raten-kaufen).
+Ausführliche Break-even-Tabellen, die Stufen des ZapX Pass und eine Checkliste für den Kauf findest du im Artikel [Server kaufen statt mieten: Lifetime-Rechner](/blog/zap-hosting-lifetime). Wer die Einmalzahlung verteilen möchte, findet die Kosten der neuen Option im Vergleich [Server auf Raten kaufen](/blog/server-auf-raten-kaufen). Wenn mehrere Spiele auf derselben Maschine laufen sollen, findest du im Ratgeber [mehrere Gameserver auf einem vServer betreiben](/blog/mehrere-gameserver-auf-einem-vserver) konkrete Planungshilfen für RAM, CPU und Kosten.
 
 <ZapHostingCta href="https://zap-hosting.com/vserverhomepage" title="vServer bei ZAP-Hosting" description="Linux- und Windows-vServer mieten oder als Lifetime-Server kaufen. Aktuelle Preise und Bedingungen stehen beim Anbieter." couponCode="" buttonText="vServer-Pakete ansehen" />
 

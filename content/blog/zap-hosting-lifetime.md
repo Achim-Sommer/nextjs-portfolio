@@ -51,7 +51,7 @@ Die Tabelle zeigt auch die Kehrseite: Endet dein Projekt vor dem Break-even, has
 | Lifetime beim Hoster | Paketpreis | ZapX Pass, ggf. Slot oder Upgrade | dauerhaft laufende Projekte mit planbarem Bedarf |
 | Eigene Hardware | Hardware, ggf. Einrichtung | Strom, Internet, Ersatzteile oder Colocation | Homelab, spezielle Hardware, eigene Infrastruktur |
 
-Lifetime bedeutet nicht, dass du die Serverhardware nach Hause geliefert bekommst. Ein Server steht weiter beim Hoster. Wer stattdessen eigene Hardware kauft, sollte die Stromkosten berücksichtigen: Ein beispielhafter Server, der im Durchschnitt 40 Watt zieht, verbraucht in 360 Tagen rund 346 kWh. Bei angenommenen 0,30 €/kWh wären das etwa 104 € im Jahr, zusätzlich zu Anschaffung, Internet, Wartung und Sicherungen. Für einen fairen Vergleich müssen Leistung und Verfügbarkeit ebenfalls passen.
+Lifetime bedeutet nicht, dass du die Serverhardware nach Hause geliefert bekommst. Ein Server steht weiter beim Hoster. Wer stattdessen eigene Hardware kauft, sollte die Stromkosten berücksichtigen: Ein beispielhafter Server, der im Durchschnitt 40 Watt zieht, verbraucht in 360 Tagen rund 346 kWh. Bei angenommenen 0,30 €/kWh wären das etwa 104 € im Jahr, zusätzlich zu Anschaffung, Internet, Wartung und Sicherungen. Für einen fairen Vergleich müssen Leistung und Verfügbarkeit ebenfalls passen. Mit dem [Heimserver-Kostenrechner: zuhause betreiben oder mieten](/blog/server-zuhause-oder-mieten) kannst du Anschaffung, gemessenen Stromverbrauch, Restwert und Miete über dieselbe Nutzungsdauer vergleichen.
 
 ## Was „Lifetime“ bei ZAP-Hosting bedeutet
 
@@ -81,7 +81,7 @@ Den Pass gibt es in drei Stufen:
 | Pro | 9,99 € | 7,49 € je 30 Tage | 8 | 4 |
 | Max | 14,99 € | 11,24 € je 30 Tage | unbegrenzt | 8, weitere zubuchbar |
 
-Die [ZapX-Pass-FAQ](https://zap-hosting.com/de/zapx-pass) kündigt für Neubuchungen ab 2027 eine niedrigere Slot-Kapazität bei Pro und Max an. Bereits vorher gebuchte Pässe behalten ihr Kontingent. Dedicated Server belegen unabhängig davon separate kostenpflichtige Slots.
+Die [ZapX-Pass-FAQ](https://zap-hosting.com/de/zapx-pass) kündigt für Neubuchungen ab 2027 eine niedrigere Slot-Kapazität bei Pro und Max an. Bereits vorher gebuchte Pässe behalten ihr Kontingent. Dedicated Server belegen unabhängig davon separate kostenpflichtige Slots. Der [ZapX-Pass-Ratgeber](/blog/zapx-pass) erklärt die Stufen, die Änderungen für 2027 und die Folgen einer Kündigung genauer.
 
 Früher lief das Lifetime-Modell ohne Pass. Dafür gab es eine Aktivitätsprüfung, und Server konnten bei längerer Inaktivität gesperrt werden. Für ältere Lifetime-Server können eigene Regeln gelten. Wenn du so einen Server hast, frag beim Support nach.
 
