@@ -225,3 +225,33 @@ body {
     animation: none;
   }
 }
+
+/* Blog pages use the same wide-screen threshold as the portfolio homepage.
+   Scope the wider shell to the blog so the other pages, touch layouts and
+   familiar 16:10 MacBook view are unchanged. Long text keeps a readable measure. */
+@media (min-width: 1800px) and (min-aspect-ratio: 17/10) and (hover: hover) and (pointer: fine) {
+  .blog-layout {
+    --blog-shell-width: min(88vw, 2720px);
+    --blog-shell-padding: clamp(2rem, 2.4vw, 4rem);
+  }
+  .blog-layout .portfolio-shell,
+  .blog-layout > header > div:first-child,
+  .blog-layout > footer > div:first-child {
+    max-width: var(--blog-shell-width);
+    padding-inline: var(--blog-shell-padding);
+  }
+  .blog-layout .blog-reading-shell {
+    max-width: min(88vw, 1500px);
+  }
+  .blog-layout .blog-reading-grid {
+    grid-template-columns: minmax(0, 820px) minmax(0, 290px);
+    justify-content: center;
+  }
+  .blog-layout .blog-reading-copy {
+    max-width: 820px;
+    width: 100%;
+  }
+  .blog-layout .blog-related-shell {
+    max-width: min(88vw, 1960px);
+  }
+}
