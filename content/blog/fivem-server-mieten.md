@@ -34,7 +34,7 @@ Ein gemieteter FiveM Server passt, wenn du
 - ein Panel für Start, Stopp, Dateien und Backups möchtest,
 - dich auf Skripte und Inhalte konzentrieren willst statt auf die Administration.
 
-Für große Projekte mit eigenem Entwicklerteam, Testserver und zusätzlichen Diensten ist ein vServer oder Dedicated Server oft die bessere Wahl. Den Unterschied erklärt der Vergleich [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server). Wer selbst hostet, sollte den Server von Anfang an härten: [Linux vServer absichern](/blog/linux-vserver-absichern).
+Für große Projekte mit eigenem Entwicklerteam, Testserver und zusätzlichen Diensten ist ein vServer oder Dedicated Server oft die bessere Wahl. Den Unterschied erklärt der Vergleich [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server). Wer selbst hostet, sollte den Server von Anfang an härten: [Linux vServer absichern](/blog/linux-vserver-absichern). Im [Ratgeber für mehrere Gameserver auf einem vServer](/blog/mehrere-gameserver-auf-einem-vserver) vergleiche ich die gemeinsame Einrichtung von FiveM, Minecraft und Hytale mit einzelnen Mietpaketen.
 
 ## Worauf du beim FiveM Hosting achten solltest
 

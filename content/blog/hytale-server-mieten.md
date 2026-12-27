@@ -159,7 +159,7 @@ In den meisten Fällen ist ein Mietserver nach der Bestellung und der automatisc
 
 ### Brauche ich einen eigenen Rootserver?
 
-Für die meisten Spielergruppen reicht ein normaler Gameserver. Ein eigener vServer mit Root-Zugriff lohnt sich eher bei sehr großen Communities oder wenn du neben Hytale weitere Dienste betreiben willst, etwa eine Website, Bots oder Monitoring.
+Für die meisten Spielergruppen reicht ein normaler Gameserver. Ein eigener vServer mit Root-Zugriff lohnt sich eher bei sehr großen Communities oder wenn du neben Hytale weitere Dienste betreiben willst, etwa eine Website, Bots oder Monitoring. Wenn du Hytale neben anderen Spielen laufen lassen willst, hilft die [Ressourcen- und Kostenplanung für mehrere Gameserver](/blog/mehrere-gameserver-auf-einem-vserver).
 
 ### Kann ich später upgraden?
 

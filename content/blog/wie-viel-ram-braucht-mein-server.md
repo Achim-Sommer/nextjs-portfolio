@@ -96,7 +96,7 @@ Swap liegt auf der SSD und ist um ein Vielfaches langsamer als RAM. Für Gameser
 
 ## Gameserver mieten oder vServer selbst verwalten?
 
-Beim gemieteten Gameserver wählst du Spiel und Paket, Installation, Updates und Backups übernimmt der Anbieter. Ein vServer ist flexibler: Du kannst mehrere Dienste gleichzeitig betreiben, musst dich aber selbst um Updates und Sicherheit kümmern. Wie du einen neuen vServer sauber absicherst, zeige ich in [Linux vServer absichern](/blog/linux-vserver-absichern). Die Unterschiede zwischen den Server-Arten erkläre ich in [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server).
+Beim gemieteten Gameserver wählst du Spiel und Paket, Installation, Updates und Backups übernimmt der Anbieter. Ein vServer ist flexibler: Du kannst mehrere Dienste gleichzeitig betreiben, musst dich aber selbst um Updates und Sicherheit kümmern. Wie du einen neuen vServer sauber absicherst, zeige ich in [Linux vServer absichern](/blog/linux-vserver-absichern). Die Unterschiede zwischen den Server-Arten erkläre ich in [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server). Wie du [mehrere Gameserver auf einem vServer betreibst](/blog/mehrere-gameserver-auf-einem-vserver), zeigt dir ein konkretes Beispiel mit Ressourcen- und Kostenplanung.
 
 Ich nutze für Gameserver und vServer [ZAP-Hosting](https://zap-hosting.com/achim). Dort kannst du den RAM bei vielen Paketen später erhöhen, wenn der Bedarf wächst. Das ist praktisch, weil du nicht von Anfang an zu groß planen musst.
 

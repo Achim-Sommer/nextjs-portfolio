@@ -31,6 +31,7 @@ const FloatingZapAd = dynamic(() => import('@/components/FloatingZapAd'));
 const Tip = dynamic(() => import('../../src/components/Tip'));
 const ZapHostingCta = dynamic(() => import('@/components/ZapHostingCta'));
 const RamRechner = dynamic(() => import('@/components/mdx/RamRechner'));
+const HomeServerCostCalculator = dynamic(() => import('@/components/mdx/HomeServerCostCalculator'));
 const RamTabelle = dynamic(() => import('@/components/mdx/RamTabelle'));
 const BreakEvenChart = dynamic(() => import('@/components/mdx/BreakEvenChart'), {
   loading: () => <div className="my-10 h-[520px] border border-line bg-surface" />
@@ -75,6 +76,7 @@ const components = {
   Tip: Tip,
   ZapHostingCta: ZapHostingCta,
   RamRechner,
+  HomeServerCostCalculator,
   RamTabelle,
   BreakEvenChart,
   BreakEvenTabelle,

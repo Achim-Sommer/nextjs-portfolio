@@ -33,7 +33,7 @@ Ein gemieteter Server lohnt sich, wenn du
 - Version, Servertyp und Modpack per Klick wechseln willst,
 - Backups und Neustarts im Panel planen möchtest.
 
-Willst du neben Minecraft noch eine Website, einen Discord-Bot oder eine Karte wie BlueMap betreiben, kann ein vServer besser passen. Den Unterschied der Servertypen erklärt der Vergleich [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server). Wenn du selbst hostest, lies vorher die Anleitung [Linux vServer absichern](/blog/linux-vserver-absichern).
+Willst du neben Minecraft noch eine Website, einen Discord-Bot oder eine Karte wie BlueMap betreiben, kann ein vServer besser passen. Den Unterschied der Servertypen erklärt der Vergleich [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server). Wenn du selbst hostest, lies vorher die Anleitung [Linux vServer absichern](/blog/linux-vserver-absichern). Wenn du zusätzlich andere Spiele hosten willst, findest du eine Beispielrechnung im Guide [mehrere Gameserver auf einem vServer](/blog/mehrere-gameserver-auf-einem-vserver).
 
 ## Worauf du beim Minecraft Hosting achten solltest
 
