@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { FiArrowUpRight, FiCheck, FiCopy } from 'react-icons/fi';
 import { useEffect, useRef } from 'react';
 import { Eyebrow, Reveal, Section } from '../home/primitives';
-import { eur, findProduct, PRICES_AS_OF } from '@/data/hosting-prices';
+import { eur, findProduct, PRICES_AS_OF, PRICES_AS_OF_EN } from '@/data/hosting-prices';
 
 const ZAP_URL = 'https://zap-hosting.com/achim';
 const COUPON = 'ZAPX-M26R79';
@@ -115,7 +115,7 @@ export default function ZapHosting() {
       </Reveal>
 
       <div className="mt-8 flex justify-between items-center gap-3 text-xs text-muted">
-        <span>{t(`Preise · Stand ${PRICES_AS_OF}`, `Prices · As of ${PRICES_AS_OF}`)}</span>
+        <span>{t(`Preise · Stand ${PRICES_AS_OF}`, `Prices · As of ${PRICES_AS_OF_EN}`)}</span>
         <button
           type="button"
           className="zapToggle py-3 hover:text-accent"

@@ -1,18 +1,57 @@
 ---
-title: 'Lifetime Server kaufen: Preise, Break-even und Haken'
-description: 'Lifetime Server bei ZAP-Hosting: Gameserver ab 49,39 €, vServer ab 80,19 € einmalig, dazu der ZapX Pass. Break-even-Rechnung, Haken und Checkliste.'
+title: 'Server kaufen statt mieten: Lohnt sich Lifetime? Mit Rechner'
+description: 'Server kaufen statt mieten? Vergleiche Gameserver, vServer und Dedicated Server mit dem Lifetime-Rechner. Aktuelle Preise, ZapX Pass, Raten und Break-even.'
 date: '2024-11-20'
-lastModified: '2026-11-27'
+lastModified: '2026-12-27'
 tags: ['Server-Hosting', 'Gameserver', 'Self-Hosting']
 featured: true
 ogDiagram: '/img/blog/zap-hosting-lifetime/break-even.webp'
 ---
 
-Server werden normalerweise gemietet: Du zahlst jeden Monat, solange dein Projekt läuft. ZAP-Hosting bietet seit April 2023 für viele Produkte zusätzlich Lifetime Server an. Du bezahlst den Server einmal, statt ihn zu mieten. Laufend fällt danach nur noch der ZapX Pass an, ein Abo für dein ganzes Konto. Soweit mir bekannt, gibt es das bei kaum einem anderen Anbieter in dieser Breite.
+Wer einen Server kaufen statt mieten will, hat drei Möglichkeiten: einen Server beim Hoster monatlich mieten, ein Lifetime-Paket einmalig kaufen oder eigene Hardware betreiben. Welche Variante günstiger ist, hängt von der geplanten Laufzeit, dem Paketpreis und den laufenden Kosten ab.
 
-Ob es sich lohnt, einen Lifetime Server zu kaufen, ist vor allem eine Rechenaufgabe, allerdings mit ein paar Haken. In diesem Artikel findest du die aktuellen Preise, die Break-even-Rechnung für Gameserver, vServer und Dedicated Server, eine Entscheidungshilfe und die Punkte, die du vor dem Kauf prüfen solltest.
+> **Kurz gesagt:** Bei ZAP-Hosting kostet ein Lifetime-Gameserver beispielsweise ab 49,39 €, ein vServer ab 63,69 € einmalig. Hinzu kommt der ZapX Pass ab 4,99 € je 30 Tage. Der Kauf ist nicht automatisch günstiger: Beim ZAP Core vServer (8,99 € Miete bzw. 98,89 € Kaufpreis) dauert es mit neuem Pass rund 25 Abrechnungsperioden, bis sich Lifetime rechnet. Hast du bereits einen Pass mit freiem Slot, sind es ohne Mietrabatt 11. Für kurze Projekte ist Mieten oft besser. Stand: 27. Dezember 2026.
 
-> **Kurz gesagt:** Ein Lifetime Server kostet bei ZAP-Hosting das Elffache der Miete für 30 Tage: Gameserver ab 49,39 €, vServer ab 80,19 €. Dazu brauchst du einen aktiven ZapX Pass ab 4,99 € je 30 Tage. Mit Pass rechnet sich der Kauf je nach Paket erst nach etwa 18 bis 35 Monaten, bei den kleinsten Gameservern allein gar nicht. Läuft der Pass ohnehin schon, sind es 11 Monate. Für Tests, kurze Projekte und unklaren Leistungsbedarf ist Mieten die bessere Wahl. Stand: 27. November 2026.
+## Server kaufen oder mieten: Lifetime-Rechner
+
+Die Rechnung hat zwei Teile. Der Lifetime-Preis ist die einmalige Ausgabe. Jeden Monat sparst du die Miete, zahlst aber weiter den Pass. Also:
+
+Break-even in 30-Tage-Perioden = Kaufpreis ÷ (Miete je 30 Tage − zusätzliche laufende Kosten)
+
+Beispiel ZAP Core (4 Kerne, 8 GB RAM): 98,89 € ÷ (8,99 € − 4,99 €) = 24,7 Perioden. Nach 25 vollständigen Abrechnungen ist Lifetime günstiger. Hast du schon einen aktiven Pass mit freiem Slot und brauchst kein Upgrade, sind es ohne Mietrabatt 11 Perioden. Beim Dedicated Server bleibt der separate Slot auch in diesem Fall kostenpflichtig. Der Rechner verwendet 30-Tage-Perioden als Monate; 12 Perioden sind 360 Tage.
+
+Im Diagramm siehst du, wie sich die Kosten entwickeln: Die orange Linie ist die Miete, die jeden Monat weiter steigt. Die helle Linie ist der Kaufpreis plus Pass. Sie beginnt beim Lifetime-Preis und steigt leicht, solange der Haken bei „ZapX Pass einrechnen“ gesetzt ist. Wo sich beide Linien treffen, liegt der Break-even. Ab diesem Monat ist der gekaufte Server günstiger. Wähle ein Produkt aus, um die Kurve anzupassen.
+
+<BreakEvenChart initial="vcore" />
+
+Die Tabelle vergleicht ausgewählte Pakete anhand der [offiziellen Preisübersicht](https://zap-hosting.com/de/preise) vom 27. Dezember 2026, ohne Standort-Aufschlag, zusätzliche Ressourcen oder zeitlich befristete Aktionen. Die aktuellen Konditionen im Konfigurator sind entscheidend.
+
+<BreakEvenTabelle />
+
+Vier Hinweise zum Lesen der Tabelle:
+
+- **ZapX Pass:** Die Spalte mit Pass rechnet mit der Stufe Plus zu 4,99 € je 30 Tage. Beim Gameserver-Einstieg für 4,49 € kostet der Pass mehr als die Miete. Der Kauf rechnet sich dort allein nie. Die letzte Spalte gilt nur, wenn der Pass ohnehin läuft und ausreichend Kapazität hat; Dedicated-Server-Kosten sind weiterhin enthalten.
+- **Mehrere Server:** Der Pass Plus deckt zwei Lifetime-Server gleichzeitig ab. Teilen sich zwei Server den Pass, sind es je Server rund 2,50 € laufend. Im Jahrestarif kostet der Pass 3,74 € je 30 Tage. Beides verkürzt den Break-even. Größere Pakete rechnen sich ohnehin schneller, weil der Pass gleich viel kostet.
+- **Mietrabatt:** Die Tabelle rechnet mit dem normalen Preis für 30 Tage. Mit 20% Rabatt auf die Miete, etwa mit dem Code `ZAPX-M26R79`, oder mit einem Laufzeitrabatt (90 Tage −10%, 180 Tage −17%, 365 Tage −25%) dauert es länger. Der Code gilt nur für Mietlaufzeiten, der Lifetime-Kauf ist ein Festpreis.
+- **Dedicated Server:** Miete und Lifetime sind hier beides „ab“-Preise und gehören nicht zwingend zum selben Modell. Zum Pass kommt ein eigener Slot für 9,90 € je 30 Tage. Der Wert ist nur eine grobe Orientierung.
+
+### Was du langfristig sparst
+
+Die Ersparnis ergibt sich aus den Mietkosten über den Zeitraum abzüglich des Lifetime-Preises und der Pass-Kosten. Gerechnet ist ohne Rabatt, mit gleichbleibendem Mietpreis und mit dem Pass Plus zu 4,99 € je 30 Tage. Ein Jahr steht hier für zwölf Abrechnungsperioden (360 Tage).
+
+<ErsparnisTabelle />
+
+Die Tabelle zeigt auch die Kehrseite: Endet dein Projekt vor dem Break-even, hast du mehr bezahlt als mit der Miete. Beim kleinsten vServer (Spark) wäre der Kauf mit neuem Pass selbst nach fünf Jahren noch teurer. Mit einem vorhandenen Pass und freiem Slot kann die Rechnung ganz anders aussehen.
+
+## Server kaufen, mieten oder selbst hosten?
+
+| Variante | Einmalig | Laufend | Sinnvoll für |
+| --- | --- | --- | --- |
+| Mietserver | meist keine Anschaffung | Mietpreis, ggf. Extras | kurze Projekte, Tests, wechselnder Bedarf |
+| Lifetime beim Hoster | Paketpreis | ZapX Pass, ggf. Slot oder Upgrade | dauerhaft laufende Projekte mit planbarem Bedarf |
+| Eigene Hardware | Hardware, ggf. Einrichtung | Strom, Internet, Ersatzteile oder Colocation | Homelab, spezielle Hardware, eigene Infrastruktur |
+
+Lifetime bedeutet nicht, dass du die Serverhardware nach Hause geliefert bekommst. Ein Server steht weiter beim Hoster. Wer stattdessen eigene Hardware kauft, sollte die Stromkosten berücksichtigen: Ein beispielhafter Server, der im Durchschnitt 40 Watt zieht, verbraucht in 360 Tagen rund 346 kWh. Bei angenommenen 0,30 €/kWh wären das etwa 104 € im Jahr, zusätzlich zu Anschaffung, Internet, Wartung und Sicherungen. Für einen fairen Vergleich müssen Leistung und Verfügbarkeit ebenfalls passen.
 
 ## Was „Lifetime“ bei ZAP-Hosting bedeutet
 
@@ -26,21 +65,23 @@ Die Option gibt es unter anderem für:
 - TeamSpeak-Server
 - Discord-Bots
 
-Laut ZAP-Hosting, Stand November 2026, gelten dafür diese Regeln:
+Laut [ZAP-Hosting](https://zap-hosting.com/de/lifetime), Stand 27. Dezember 2026, gelten dafür diese Regeln:
 
-- **Preis:** Bei Gameservern, vServern, TeamSpeak und Discord-Bots ist der Lifetime-Preis ein festes Vielfaches der Miete, nämlich das Elffache des Preises für 30 Tage.
-- **ZapX Pass:** Ein Lifetime-Server setzt einen aktiven ZapX Pass voraus. Der Pass ist ein Abo für das ganze Konto, nicht pro Server. Hast du beim Kauf keinen Pass, wird die günstigste Stufe automatisch mitbestellt.
+- **Preis:** Der Kaufpreis für Gameserver und vServer beträgt regulär das Elffache ihrer 30-Tage-Miete. Bei anderen Produkten gelten andere Faktoren; beim Dedicated Server richtet er sich nach der Hardware.
+- **ZapX Pass:** Ein Lifetime-Server setzt einen aktiven ZapX Pass voraus. Der Pass ist ein Abo für das ganze Konto, nicht pro Server. Beim Kauf vieler Lifetime-Produkte wird ein fehlender Pass automatisch ergänzt. Dedicated Server erfordern einen bereits aktiven Pass plus separaten Slot.
 - **Pass endet:** Läuft der Pass aus, wird der Server gesperrt. Der Lifetime-Anspruch bleibt bestehen.
 - **Keine Aktivitätschecks:** Mit aktivem Pass wird der Server nicht wegen Inaktivität gesperrt oder gelöscht. Regelmäßiges Einloggen ist nicht nötig.
 - **Extras:** Der Pass enthält außerdem zusätzliche Backup-Slots und den ZapX AI Agent.
 
 Den Pass gibt es in drei Stufen:
 
-| ZapX Pass | Preis je 30 Tage | Bei 365 Tagen Laufzeit | Lifetime-Server gleichzeitig |
-| --- | --- | --- | --- |
-| Plus | 4,99 € | 3,74 € je 30 Tage | 2 |
-| Pro | 9,99 € | 7,49 € je 30 Tage | 8 |
-| Max | 14,99 € | 11,24 € je 30 Tage | unbegrenzt |
+| ZapX Pass | Preis je 30 Tage | Bei 365 Tagen Laufzeit | Slots bei Buchung bis Ende 2026 | Slots bei Neubuchung ab 2027 |
+| --- | --- | --- | --- | --- |
+| Plus | 4,99 € | 3,74 € je 30 Tage | 2 | 2 |
+| Pro | 9,99 € | 7,49 € je 30 Tage | 8 | 4 |
+| Max | 14,99 € | 11,24 € je 30 Tage | unbegrenzt | 8, weitere zubuchbar |
+
+Die [ZapX-Pass-FAQ](https://zap-hosting.com/de/zapx-pass) kündigt für Neubuchungen ab 2027 eine niedrigere Slot-Kapazität bei Pro und Max an. Bereits vorher gebuchte Pässe behalten ihr Kontingent. Dedicated Server belegen unabhängig davon separate kostenpflichtige Slots.
 
 Früher lief das Lifetime-Modell ohne Pass. Dafür gab es eine Aktivitätsprüfung, und Server konnten bei längerer Inaktivität gesperrt werden. Für ältere Lifetime-Server können eigene Regeln gelten. Wenn du so einen Server hast, frag beim Support nach.
 
@@ -48,44 +89,13 @@ Wichtig ist das Kleingedruckte: „Lifetime“ bezieht sich auf die Laufzeit des
 
 <iframe width="100%" height="415" src="https://www.youtube.com/embed/eVt7DiYif2k" title="ZAP-Hosting Lifetime Server Ankündigung" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
 
-## Break-even: Ab wann sich der Kauf rechnet
-
-Die Rechnung hat zwei Teile. Der Lifetime-Preis ist die einmalige Ausgabe. Jeden Monat sparst du die Miete, zahlst aber weiter den Pass. Also:
-
-Break-even in Monaten = Lifetime-Preis ÷ (Monatsmiete − ZapX Pass)
-
-Beispiel vServer mit 4 Kernen: 126,39 € ÷ (11,49 € − 4,99 €) ≈ 19 Monate. Läuft der Pass ohnehin schon, etwa für einen anderen Lifetime-Server oder wegen der Zusatzfunktionen, fällt er aus der Rechnung heraus. Dann sind es immer 11 Monate, weil der Lifetime-Preis das Elffache der Miete ist.
-
-Im Diagramm siehst du, wie sich die Kosten entwickeln: Die orange Linie ist die Miete, die jeden Monat weiter steigt. Die helle Linie ist der Kaufpreis plus Pass. Sie beginnt beim Lifetime-Preis und steigt leicht, solange der Haken bei „ZapX Pass einrechnen“ gesetzt ist. Wo sich beide Linien treffen, liegt der Break-even. Ab diesem Monat ist der gekaufte Server günstiger. Wähle ein Produkt aus, um die Kurve anzupassen.
-
-<BreakEvenChart initial="vcore" />
-
-Die Tabelle nutzt die Einstiegspreise („ab“-Preise) und zwei konkrete Pakete. Preise können sich ändern, die aktuellen Preise findest du immer direkt bei ZAP-Hosting.
-
-<BreakEvenTabelle />
-
-Vier Hinweise zum Lesen der Tabelle:
-
-- **ZapX Pass:** Die Spalte mit Pass rechnet mit der Stufe Plus zu 4,99 € je 30 Tage. Beim Gameserver-Einstieg für 4,49 € kostet der Pass mehr als die Miete. Der Kauf rechnet sich dort allein nie. Die letzte Spalte gilt, wenn der Pass schon läuft: Dann sind es überall 11 Monate.
-- **Mehrere Server:** Der Pass Plus deckt zwei Lifetime-Server gleichzeitig ab. Teilen sich zwei Server den Pass, sind es je Server rund 2,50 € laufend. Im Jahrestarif kostet der Pass 3,74 € je 30 Tage. Beides verkürzt den Break-even. Größere Pakete rechnen sich ohnehin schneller, weil der Pass gleich viel kostet.
-- **Mietrabatt:** Die Tabelle rechnet mit dem normalen Preis für 30 Tage. Mit 20% Rabatt auf die Miete, etwa mit dem Code `ZAPX-M26R79`, oder mit einem Laufzeitrabatt (90 Tage −10%, 180 Tage −17%, 365 Tage −25%) dauert es länger. Der Code gilt nur für Mietlaufzeiten, der Lifetime-Kauf ist ein Festpreis.
-- **Dedicated Server:** Miete und Lifetime sind hier beides „ab“-Preise und gehören nicht zwingend zum selben Modell. Zum Pass kommt ein eigener Slot für 9,90 € je 30 Tage. Der Wert ist nur eine grobe Orientierung.
-
-### Was du langfristig sparst
-
-Die Ersparnis ergibt sich aus den Mietkosten über den Zeitraum abzüglich des Lifetime-Preises und der Pass-Kosten. Gerechnet ist ohne Rabatt, mit gleichbleibendem Mietpreis und mit dem Pass Plus zu 4,99 € je 30 Tage.
-
-<ErsparnisTabelle />
-
-Die Tabelle zeigt auch die Kehrseite: Endet dein Projekt vor dem Break-even, hast du mehr bezahlt als mit der Miete. Bei kleinen Paketen ist das auch nach zwei Jahren noch so.
-
 ## Gameserver kaufen statt mieten
 
 Gameserver gibt es bei ZAP-Hosting ab 4,49 € für 30 Tage, als Lifetime-Server ab 49,39 €. Das gilt zum Beispiel für Minecraft. Wer einen Minecraft Server kaufen und für immer behalten will, zahlt also 49,39 € einmalig und dazu den ZapX Pass. Welches Paket zu deiner Welt passt, steht im Guide [Minecraft Server mieten](/blog/minecraft-server-mieten).
 
 Genau beim kleinsten Paket geht die Rechnung aber nicht auf: Der Pass kostet mit 4,99 € mehr als die Miete von 4,49 €. Ein einzelner kleiner Gameserver rechnet sich als Lifetime-Kauf deshalb nie. Sinnvoll wird der Kauf,
 
-- wenn der Pass ohnehin läuft, weil du schon einen Lifetime-Server hast oder die Zusatzfunktionen nutzt. Dann liegt der Break-even bei 11 Monaten.
+- wenn der Pass ohnehin läuft, weil du schon einen Lifetime-Server hast oder die Zusatzfunktionen nutzt. Dann liegt der Break-even ohne Mietrabatt bei 11 Perioden, sofern ein Slot frei ist.
 - wenn du ein größeres Paket brauchst. Ein Palworld-Server für 12,99 € (Lifetime 142,89 €) rechnet sich mit Pass nach rund 18 Monaten, ein Hytale-Server für 7,49 € (Lifetime 82,39 €) nach rund 33 Monaten.
 
 Davon abgesehen hängt die Entscheidung stärker am Spiel als an der Technik. Die entscheidende Frage ist weniger „Wie viel Leistung brauche ich?“ als „Spielt die Gruppe in zwei Jahren noch?“.
@@ -98,7 +108,7 @@ Ein Lifetime-Gameserver passt, wenn
 
 Mieten ist besser, wenn ihr ein neues Spiel erst ausprobiert, einen Server nur für ein Event oder Turnier braucht oder die Roadmap des Spiels noch offen ist.
 
-Ein Punkt spricht bei ZAP-Hosting für Lifetime: Bei Gameservern ist ein Wechsel des Spiels möglich. Verliert die Gruppe das Interesse an einem Titel, ist das bezahlte Paket nicht automatisch verloren. Prüfe aber vorher, ob die Ressourcen deines Pakets für andere Spiele reichen, denn der Bedarf unterscheidet sich stark.
+Ein Punkt spricht bei ZAP-Hosting für Lifetime: Bei Gameservern ist der Wechsel innerhalb der gekauften oder einer günstigeren Preisklasse möglich; für höhere Klassen wird ein Aufpreis fällig. Verliert die Gruppe das Interesse an einem Titel, ist das bezahlte Paket nicht automatisch verloren. Prüfe aber vorher, ob die Ressourcen deines Pakets für andere Spiele reichen, denn der Bedarf unterscheidet sich stark.
 
 Ein sinnvoller Weg: erst ein paar Monate mieten und auf Lifetime wechseln, sobald klar ist, dass die Gruppe dabei bleibt. Anleitungen mit Einstellungen und Break-even für einzelne Spiele findest du in den Guides [Palworld Server mieten oder kaufen](/blog/palworld-server-mieten) und [Hytale Server mieten oder kaufen](/blog/hytale-server-mieten).
 
@@ -112,15 +122,15 @@ Ein vServer ist ein virtueller Server mit Root-Zugriff. Du wählst das Betriebss
 - Entwicklungs- und Staging-Umgebungen
 - VPN, Mailserver, Bots und Monitoring
 
-Ein Lifetime vServer kostet ab 80,19 € einmalig. Das ist das Paket ZAP Spark, das zur Miete 7,29 € für 30 Tage kostet. Mit Pass liegt der Break-even bei rund 35 Monaten. Das Paket ZAP Core mit 4 CPU-Kernen und 80 GB NVMe kostet 11,49 € Miete oder 126,39 € einmalig und rechnet sich nach rund 19 Monaten. Nach fünf Jahren hast du damit 263,61 € gespart, beim Einstiegspaket 57,81 €. Windows kostet keinen Aufpreis, der Paketpreis ist derselbe wie mit Linux.
+Ein Lifetime-vServer kostet ab 63,69 € einmalig (ZAP Spark, 2 vCores und 4 GB RAM). Die Miete beträgt 5,79 € je 30 Tage. Mit neuem Pass liegt der Break-even bei rund 79,6 Perioden, also über sechs Jahren. ZAP Core mit 4 vCores, 8 GB RAM und 80 GB NVMe kostet 8,99 € Miete oder 98,89 € einmalig. Mit neuem Pass lohnt sich der Kauf erst nach 25 vollständigen Perioden. Nach 60 Perioden spart Core 141,11 €, während Spark noch 15,69 € teurer als Miete wäre. Das Beispiel setzt unveränderte Preise voraus.
 
-Für den Kauf spricht: Viele vServer-Projekte laufen über Jahre mit ähnlichem Bedarf. Eine Website, ein VPN oder ein kleiner Docker-Stack ändern sich selten grundlegend. Genau für solche Dienste ist Lifetime gedacht. Dagegen spricht beim kleinsten Paket der lange Weg bis zum Break-even. Er lohnt sich nur, wenn der Server sicher drei Jahre oder länger läuft oder der Pass schon vorhanden ist.
+Für den Kauf spricht: Viele vServer-Projekte laufen über Jahre mit ähnlichem Bedarf. Eine Website, ein VPN oder ein kleiner Docker-Stack ändern sich selten grundlegend. Genau für solche Dienste ist Lifetime gedacht. Dagegen spricht beim kleinsten Paket der lange Weg bis zum Break-even. Er lohnt sich bei einem neuen Pass erst bei sehr langer Laufzeit; mit vorhandenem Pass und freiem Slot dagegen deutlich früher.
 
 Worauf du achten solltest: Docker-Stacks wachsen gern. Jeder weitere Container braucht RAM, und irgendwann reicht das Einstiegspaket nicht mehr. Rechne deshalb ein wahrscheinliches Upgrade mit ein oder starte gleich eine Stufe größer. Das größere Paket rechnet sich außerdem schneller.
 
 ## Rootserver kaufen statt mieten
 
-Der Begriff Rootserver wird nicht einheitlich verwendet. Gemeint ist ein Server mit vollem Root-Zugriff. Bei ZAP-Hosting ist der Rootserver keine eigene Produktlinie mehr: Die Seite „Root Server mieten“ zeigt dieselben vServer-Pakete, also ab 7,29 € für 30 Tage oder ab 80,19 € als Lifetime-Server. Wenn du einen Rootserver kaufen willst, gilt deshalb die Rechnung aus dem Abschnitt zum vServer.
+Der Begriff Rootserver wird nicht einheitlich verwendet. Gemeint ist ein Server mit vollem Root-Zugriff. Bei ZAP-Hosting ist der Rootserver keine eigene Produktlinie mehr: Die Seite „Root Server mieten“ zeigt dieselben vServer-Pakete, also ab 5,79 € für 30 Tage oder ab 63,69 € als Lifetime-Server. Wenn du einen Rootserver kaufen willst, gilt deshalb die Rechnung aus dem Abschnitt zum vServer.
 
 Brauchst du mehr Leistung, etwa für einen Gameserver, eine Website und einen Discord-Bot auf einer Maschine, nimmst du ein größeres vServer-Paket. Erst bei dauerhaft hoher Last ist ein Dedicated Server die nächste Stufe.
 
@@ -130,7 +140,7 @@ Ein Dedicated Server ist ein physischer Server, den nur du nutzt. Bei ZAP-Hostin
 
 Zwei Dinge sind hier anders als bei Gameservern und vServern:
 
-- **Eigener Slot:** Jeder Lifetime-Dedicated braucht laut ZAP-Hosting, Stand November 2026, einen eigenen Slot für 9,90 € je 30 Tage, zusätzlich zum ZapX Pass. Laufend sind das mit dem Pass Plus 14,89 € je 30 Tage.
+- **Eigener Slot:** Jeder Lifetime-Dedicated braucht laut ZAP-Hosting, Stand Dezember 2026, einen eigenen Slot für 9,90 € je 30 Tage, zusätzlich zum ZapX Pass. Laufend sind das mit dem Pass Plus 14,89 € je 30 Tage.
 - **„ab“-Preise:** Welche Hardware zum Lifetime-Preis von 1.664,30 € gehört, siehst du im Konfigurator. Miet- und Lifetime-Einstieg gehören nicht zwingend zum selben Modell.
 
 Als grobe Orientierung: 1.664,30 € ÷ (92,99 € − 14,89 €) ≈ 21 Monate. Rechne mit den Preisen deines Modells nach.
@@ -142,6 +152,10 @@ Beim Dedicated Server geht es um deutlich höhere Beträge. Deshalb gelten ein p
 - **Kapitalbindung:** Rund 1.700 € oder mehr sind weg, wenn das Projekt nach einem halben Jahr endet.
 
 Sinnvoll ist ein gekaufter Dedicated Server für dauerhaft hohe Last: große Datenbanken, eigene Virtualisierung mit mehreren VMs oder rechenintensive Dienste. Ob du überhaupt einen Dedicated Server brauchst oder ein vServer reicht, klärt der Vergleich [vServer oder Dedicated Server](/blog/vserver-vs-dedicated-server).
+
+## Lifetime-Server auf Raten kaufen
+
+Seit dem 26. Dezember 2026 bietet ZAP-Hosting für Gameserver, vServer, TeamSpeak und Discord-Bots auch Ratenzahlung an. Je nach Ratenzahl kostet der Kauf 10 bis 25 Prozent mehr, und der ZapX Pass kommt separat hinzu. Vergleiche im Ratgeber [Server auf Raten kaufen](/blog/server-auf-raten-kaufen) die drei bis sechs Raten mit normaler Miete und direkter Einmalzahlung.
 
 ## Mieten oder Lifetime: Die Entscheidungshilfe
 
@@ -155,7 +169,7 @@ Sinnvoll ist ein gekaufter Dedicated Server für dauerhaft hohe Last: große Dat
 | Kleinstes Gameserver-Paket, kein ZapX Pass vorhanden | Mieten |
 | Website oder Dienst läuft seit Monaten stabil | Lifetime prüfen |
 | Feste Gruppe oder aktive Community | Lifetime prüfen |
-| ZapX Pass läuft ohnehin schon | Lifetime prüfen, Break-even nach 11 Monaten |
+| ZapX Pass läuft ohnehin schon | Lifetime prüfen, bei freiem Slot oft nach 11 Perioden |
 | Geplante Laufzeit deutlich über dem Break-even | Lifetime |
 
 Wenn du unsicher bist, beantworte dir vier Fragen:
@@ -173,7 +187,7 @@ Wenn du unsicher bist, beantworte dir vier Fragen:
 
 ### ZapX Pass einplanen
 
-Der Pass ist die laufende Ausgabe, die bleibt. Rechne ihn von Anfang an ein und prüfe, welche Stufe du brauchst: Plus deckt zwei Lifetime-Server ab, Pro acht, Max beliebig viele. Endet der Pass, wird der Server laut ZAP-Hosting gesperrt, bis wieder ein Pass aktiv ist. Der Preis des Passes kann sich wie jeder Abo-Preis ändern.
+Der Pass ist die laufende Ausgabe, die bleibt. Rechne ihn von Anfang an ein und prüfe, welche Stufe du brauchst: Beachte die Slot-Tabelle oben: Die Zahl hängt bei Pro und Max auch vom Buchungszeitpunkt ab. Endet der Pass, wird der Server laut ZAP-Hosting gesperrt, bis wieder ein Pass aktiv ist. Der Preis des Passes kann sich wie jeder Abo-Preis ändern.
 
 ### Was passiert bei Produktänderungen?
 
@@ -193,7 +207,7 @@ Die Einmalzahlung bekommst du nicht zurück, wenn das Projekt vor dem Break-even
 
 ## Fazit
 
-Ein Lifetime Server ist kein Selbstläufer. Der Server ist einmal bezahlt, der ZapX Pass läuft weiter. Dadurch rechnet sich der Kauf später, als der Preis vermuten lässt: bei einem Palworld-Server oder einem vServer mit 4 Kernen nach rund eineinhalb Jahren, bei den Einstiegspaketen für vServer nach knapp drei Jahren, beim kleinsten Gameserver allein gar nicht. Anders sieht es aus, wenn der Pass ohnehin läuft oder sich zwei Server einen Pass teilen. Wenn du unsicher bist, mietest du zuerst und wechselst, sobald klar ist, dass das Projekt bleibt. Vor dem Kauf gilt: Bedingungen im Shop prüfen, Pass und Upgrade-Kosten einplanen, Backups selbst organisieren.
+Ein Serverkauf spart nur dann Geld, wenn du ihn ausreichend lange betreibst. Bei Lifetime bleibt der ZapX Pass als laufender Kostenblock. Im aktuellen Beispiel lohnt sich Palworld mit neuem Pass nach rund 18, ZAP Core nach rund 25 und Spark erst nach rund 80 Abrechnungsperioden. Der kleinste Gameserver lohnt sich mit dafür eigens gebuchtem Pass gar nicht. Mit vorhandenem Pass und freien Slots kann sich das ändern. Wenn du unsicher bist, mietest du zuerst und wechselst, sobald klar ist, dass das Projekt bleibt. Vor dem Kauf gilt: Bedingungen im Shop prüfen, Pass und Upgrade-Kosten einplanen, Backups selbst organisieren.
 
 <ZapHostingCta href="https://zap-hosting.com/vserverhomepage" title="Lifetime-Pakete bei ZAP-Hosting" description="Gameserver, vServer und Dedicated Server mieten oder als Lifetime-Server kaufen. Aktuelle Preise und Bedingungen findest du direkt beim Anbieter." couponCode="" buttonText="Pakete und Preise ansehen" />
 
@@ -201,9 +215,13 @@ Wenn du bei Einrichtung oder Betrieb deines Servers Unterstützung brauchst, [sc
 
 ## Häufige Fragen
 
+### Kann man einen Server kaufen statt mieten?
+
+Ja. Du kannst einen physischen Server kaufen und selbst betreiben oder bei einem Anbieter ein Lifetime-Paket erwerben. Bei ZAP-Hosting bleibt der Server im Rechenzentrum und ist mit aktivem ZapX Pass und den erforderlichen Slots nutzbar. Nutze den Rechner oben, um Kaufpreis und alle laufenden Kosten mit der Miete zu vergleichen.
+
 ### Ist ein Lifetime-Server wirklich unbegrenzt nutzbar?
 
-Du bezahlst den Server einmal. Laut ZAP-Hosting, Stand November 2026, brauchst du dazu dauerhaft einen aktiven ZapX Pass, sonst wird der Server gesperrt. „Lifetime“ bezieht sich außerdem auf die Laufzeit des Produkts beim Anbieter. Was bei Produktänderungen oder bei der Einstellung eines Produkts passiert, regeln die Bedingungen von ZAP-Hosting. Lies sie vor dem Kauf.
+Du bezahlst den Server einmal. Laut ZAP-Hosting, Stand Dezember 2026, brauchst du dazu dauerhaft einen aktiven ZapX Pass, sonst wird der Server gesperrt. „Lifetime“ bezieht sich außerdem auf die Laufzeit des Produkts beim Anbieter. Was bei Produktänderungen oder bei der Einstellung eines Produkts passiert, regeln die Bedingungen von ZAP-Hosting. Lies sie vor dem Kauf.
 
 ### Was kostet ein Lifetime-Server laufend?
 
@@ -215,7 +233,7 @@ Ja, als Lifetime-Server ab 49,39 €. Die Miete beginnt bei 4,49 € für 30 Tag
 
 ### Wird ein Lifetime-Server bei Inaktivität gelöscht?
 
-Laut ZAP-Hosting, Stand November 2026, gibt es mit aktivem ZapX Pass keine Aktivitätschecks. Der Server wird nicht wegen Inaktivität gesperrt oder gelöscht. Für ältere Lifetime-Server aus der Zeit vor dem Pass können eigene Regeln gelten, das klärt der Support.
+Laut ZAP-Hosting, Stand Dezember 2026, gibt es mit aktivem ZapX Pass keine Aktivitätschecks. Der Server wird nicht wegen Inaktivität gesperrt oder gelöscht. Für ältere Lifetime-Server aus der Zeit vor dem Pass können eigene Regeln gelten, das klärt der Support.
 
 ### Kann ich einen Lifetime-Server später upgraden?
 
@@ -231,4 +249,4 @@ Nein. Er läuft im selben Rechenzentrum mit demselben Panel und derselben Verfü
 
 ### vServer oder Dedicated Server als Lifetime?
 
-Für Webseiten, Docker und kleinere Dienste reicht meist ein vServer. Mit Pass rechnet er sich je nach Paket nach rund 19 bis 35 Monaten. Einen Dedicated Server brauchst du erst bei dauerhaft hoher Last oder wenn du eigene Hardware ohne andere Nutzer brauchst.
+Für Webseiten, Docker und kleinere Dienste reicht meist ein vServer. Bei einem neuen Pass liegt der Break-even im Beispiel für Core bei 24,7 und für Spark bei 79,6 Perioden. Dedicated lohnt sich eher bei dauerhaft hoher Last oder dem Bedarf an exklusiver Hardware.

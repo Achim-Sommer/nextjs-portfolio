@@ -369,6 +369,11 @@ export default function BreakEvenChart({
           <div className={`font-mono ${monthly * 24 - life(24) >= 0 ? 'text-accent' : 'text-muted'}`}>{eur(monthly * 24 - life(24))}</div>
         </div>
       </div>
+      {pays && !geo.inRange && (
+        <div className="mt-4 border border-line bg-canvas px-3 py-2 text-sm text-muted">
+          Break-even nach {months1(breakEven)} Abrechnungsperioden à 30 Tage. Der Schnittpunkt liegt außerhalb der dargestellten fünf Jahre.
+        </div>
+      )}
       {!pays && (
         <div className="mt-4 border border-line bg-canvas px-3 py-2 text-sm text-muted">
           Bei diesem Paket sind die laufenden Lifetime-Kosten mindestens so hoch wie die Miete.

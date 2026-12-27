@@ -2,7 +2,7 @@
 title: 'LS25 Server mieten: RAM, Mods und Einrichtung'
 description: 'LS25 Server mieten: So planst du RAM, Slots und Mods für den Landwirtschafts-Simulator 25, lädst deinen Spielstand hoch und richtest Höfe und Rechte ein.'
 date: '2026-11-27'
-lastModified: '2026-11-27'
+lastModified: '2026-12-27'
 tags: ['Gameserver', 'Server-Hosting']
 featured: false
 ---
@@ -11,7 +11,7 @@ Im Landwirtschafts-Simulator 25 kannst du eine Mehrspieler-Partie direkt aus dem
 
 Dieser Guide zeigt, wie du RAM und Slots planst, was bei Mods zu beachten ist und welche Einstellungen nach der Bestellung wichtig sind.
 
-> **Kurz gesagt:** Den LS25 Server gibt es bei ZAP-Hosting als vServer ab 7,29 € für 30 Tage, zum Testen ab 1,31 € für 3 Tage. Der Preis hängt vom Paket ab, nicht von der Spielerzahl. Mit dem Code `ZAPX-M26R79` sparst du 20% auf die Mietlaufzeiten, nicht auf die Lifetime-Option. Stand: 27. November 2026, die aktuellen Preise stehen bei ZAP-Hosting.
+> **Kurz gesagt:** Den LS25 Server gibt es bei ZAP-Hosting als vServer ab 5,79 € für 30 Tage, zum Testen ab 1,04 € für 3 Tage. Der Preis hängt vom Paket ab, nicht von der Spielerzahl. Mit dem Code `ZAPX-M26R79` sparst du 20% auf die Mietlaufzeiten, nicht auf die Lifetime-Option. Stand: 27. Dezember 2026, die aktuellen Preise stehen bei ZAP-Hosting.
 
 ## Warum ein eigener LS25 Server?
 
@@ -117,11 +117,11 @@ Im Spiel findest du den Server im Mehrspieler-Menü über die Suche nach dem Ser
 
 ## Mieten oder Lifetime kaufen?
 
-Ein Hof ist ein Langzeitprojekt, und viele Gruppen spielen denselben Spielstand über viele Monate. Dafür gibt es bei ZAP-Hosting die Lifetime-Option: Du bezahlst den Server einmal statt jeden Monat. Der Kaufpreis ist das Elffache des Preises für 30 Tage. Das kleinste Paket für 7,29 € gibt es also ab 80,19 € einmalig.
+Ein Hof ist ein Langzeitprojekt, und viele Gruppen spielen denselben Spielstand über viele Monate. Dafür gibt es bei ZAP-Hosting die Lifetime-Option: Du bezahlst den Server einmal statt jeden Monat. Der Kaufpreis ist das Elffache des Preises für 30 Tage. Das kleinste Paket für 5,79 € gibt es also ab 63,69 € einmalig.
 
 Wichtig: Ein Lifetime-Server läuft nur mit einem aktiven ZapX Pass. Der kostet ab 4,99 € je 30 Tage, bei einer Laufzeit von 365 Tagen 3,74 € je 30 Tage. Ganz ohne laufende Kosten ist Lifetime also nicht. Der Pass gilt für dein ganzes Konto und deckt in der kleinsten Stufe zwei Lifetime-Server ab.
 
-Ein Beispiel: Das kleinste Paket kostet 7,29 € für 30 Tage, als Lifetime-Server also 80,19 €. Danach zahlst du statt der Miete nur noch den Pass und sparst gegenüber der Monatsmiete 2,30 € im Monat. Der Kauf hat sich damit nach rund 35 Monaten bezahlt gemacht, mit dem Jahres-Pass nach rund 23 Monaten. Hast du den Pass ohnehin schon für einen anderen Server, sind es 11 Monate.
+Ein Beispiel: Das kleinste Paket kostet 5,79 € für 30 Tage, als Lifetime-Server also 63,69 €. Danach zahlst du statt der Miete nur noch den Pass und sparst gegenüber der Monatsmiete 0,80 € je 30 Tage. Der Kauf hat sich damit nach rund 80 Abrechnungsperioden bezahlt gemacht, mit dem Jahres-Pass nach rund 32 Perioden. Hast du den Pass ohnehin schon und einen freien Slot, sind es ohne Mietrabatt 11 Perioden. Für LS25 können je nach Mod-Last größere Pakete sinnvoll sein.
 
 Zwei Dinge verschieben die Rechnung: Größere Pakete lohnen sich schneller, weil der Pass gleich viel kostet. Und wer länger mietet, bekommt Rabatt (10 % bei 90 Tagen, 17 % bei 180 Tagen, 25 % bei 365 Tagen), dann dauert es länger. Für die meisten Gruppen ist deshalb richtig: erst mieten, und erst kaufen, wenn klar ist, dass der Server mehrere Jahre läuft. Mehr dazu im Artikel [Server kaufen statt mieten](/blog/zap-hosting-lifetime).
 
@@ -133,7 +133,7 @@ Für 8 Spieler ohne oder mit einigen Mods reichen 8 GB, auch 16 Spieler ohne Mod
 
 ### Was kostet ein LS25 Server?
 
-Den LS25 Server gibt es bei ZAP-Hosting als vServer ab 7,29 € für 30 Tage, zum Testen ab 1,31 € für 3 Tage. Längere Laufzeiten sind günstiger: 10 % Rabatt bei 90 Tagen, 17 % bei 180 Tagen und 25 % bei 365 Tagen. Mit dem Code `ZAPX-M26R79` sparst du 20% auf die Miete. Stand: 27. November 2026.
+Den LS25 Server gibt es bei ZAP-Hosting als vServer ab 5,79 € für 30 Tage, zum Testen ab 1,04 € für 3 Tage. Längere Laufzeiten sind günstiger: 10 % Rabatt bei 90 Tagen, 17 % bei 180 Tagen und 25 % bei 365 Tagen. Mit dem Code `ZAPX-M26R79` sparst du 20% auf die Miete. Stand: 27. Dezember 2026.
 
 ### Wie viele Spieler passen auf einen LS25 Server?
 
