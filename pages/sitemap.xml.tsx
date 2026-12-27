@@ -29,6 +29,11 @@ const staticPages: PageConfig[] = [
     changefreq: 'daily',
   },
   {
+    path: '/blog/tools',
+    priority: 0.8,
+    changefreq: 'monthly',
+  },
+  {
     path: '/fivem-template-server',
     priority: 0.8,
     changefreq: 'yearly',
