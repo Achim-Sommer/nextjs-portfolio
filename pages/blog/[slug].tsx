@@ -224,7 +224,7 @@ export default function BlogPost({ frontMatter, mdxSource, headings, slug, relat
           }),
         }}
       />
-      <ReadingProgress key={slug} targetId="article-content" />
+      <ReadingProgress key={`${slug}-progress`} targetId="article-content" />
       <article>
         <header className="border-b border-line">
           <Container className="pb-12 pt-28 sm:pb-16 sm:pt-36">
@@ -363,7 +363,7 @@ export default function BlogPost({ frontMatter, mdxSource, headings, slug, relat
           </section>
         )}
       </article>
-      {showFloatingAd && <FloatingZapAd key={slug} />}
+      {showFloatingAd && <FloatingZapAd key={`${slug}-floating-ad`} />}
     </>
   );
 }
