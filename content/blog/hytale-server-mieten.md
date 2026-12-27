@@ -99,7 +99,7 @@ Der Server läuft weiter im Rechenzentrum des Anbieters, mit demselben Panel wie
 - Hast du beim Kauf keinen Pass, wird die günstigste Stufe automatisch mitbestellt. Endet der Pass, wird der Server gesperrt, der Lifetime-Anspruch bleibt bestehen.
 - Mit aktivem Pass gibt es keine Aktivitätschecks: Der Server wird nicht wegen Inaktivität gesperrt oder gelöscht.
 
-„Lifetime“ bezieht sich auf die Laufzeit des Produkts beim Anbieter. Prüfe deshalb vor dem Kauf die aktuellen Bedingungen im Shop. Preisbeispiele für andere Produkte und eine ausführliche Checkliste findest du im Artikel [Lifetime Server kaufen](/blog/zap-hosting-lifetime).
+„Lifetime“ bezieht sich auf die Laufzeit des Produkts beim Anbieter. Prüfe deshalb vor dem Kauf die aktuellen Bedingungen im Shop. Preisbeispiele für andere Produkte und eine ausführliche Checkliste findest du im Artikel [Server kaufen statt mieten: Lifetime-Rechner](/blog/zap-hosting-lifetime).
 
 ### So rechnest du den Break-even aus
 

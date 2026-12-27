@@ -2,7 +2,7 @@
 title: 'vServer oder Dedicated Server? Der Vergleich'
 description: 'vServer oder Dedicated Server? Unterschiede bei Leistung, Skalierung, Sicherheit und Kosten, plus Entscheidungshilfe für Website, Docker und Datenbank.'
 date: '2024-11-27'
-lastModified: '2026-11-27'
+lastModified: '2026-12-27'
 tags: ['Server-Hosting', 'Linux', 'IT-Administration']
 featured: false
 ---
@@ -39,7 +39,7 @@ Du bekommst:
 
 ## Und was ist ein Rootserver?
 
-Der Begriff sagt vor allem, dass du Root-Rechte hast. Manche Anbieter meinen damit einen Dedicated Server, andere einen virtuellen Server mit fest zugesicherten Ressourcen. Bei ZAP-Hosting ist der Rootserver keine eigene Produktlinie mehr: Die Seite „Root Server mieten“ zeigt dieselben vServer-Pakete, also vServer mit Root-Zugriff ab 7,29 € für 30 Tage. Lies bei anderen Anbietern im Zweifel die Produktbeschreibung. Entscheidend ist, ob CPU-Kerne fest zugeteilt oder mit anderen geteilt sind.
+Der Begriff sagt vor allem, dass du Root-Rechte hast. Manche Anbieter meinen damit einen Dedicated Server, andere einen virtuellen Server mit fest zugesicherten Ressourcen. Bei ZAP-Hosting ist der Rootserver keine eigene Produktlinie mehr: Die Seite „Root Server mieten“ zeigt dieselben vServer-Pakete, also vServer mit Root-Zugriff ab 5,79 € für 30 Tage. Lies bei anderen Anbietern im Zweifel die Produktbeschreibung. Entscheidend ist, ob CPU-Kerne fest zugeteilt oder mit anderen geteilt sind.
 
 ## Der Vergleich im Überblick
 
@@ -51,11 +51,11 @@ Der Begriff sagt vor allem, dass du Root-Rechte hast. Manche Anbieter meinen dam
 | Skalierung | Upgrade im Panel | neue Hardware, oft mit Umzug |
 | Isolation | durch den Hypervisor | physisch getrennt |
 | Deine Verantwortung | Betriebssystem, Dienste, Sicherheit | zusätzlich Blick auf Festplatten und RAID |
-| Miete bei ZAP-Hosting | ab 7,29 € für 30 Tage | ab 92,99 € für 30 Tage |
-| Lifetime bei ZAP-Hosting | ab 80,19 € einmalig, plus ZapX Pass | ab 1.664,30 € einmalig, plus ZapX Pass und Slot |
+| Miete bei ZAP-Hosting | ab 5,79 € für 30 Tage | ab 92,99 € für 30 Tage |
+| Lifetime bei ZAP-Hosting | ab 63,69 € einmalig, plus ZapX Pass | ab 1.664,30 € einmalig, plus ZapX Pass und Slot |
 | Typischer Einsatz | Websites, Docker, Staging, kleine Datenbanken | große Datenbanken, Virtualisierung, rechenintensive Dienste |
 
-Stand der Preise: 27. November 2026. Preise können sich ändern, die aktuellen Preise stehen direkt bei ZAP-Hosting.
+Stand der Preise: 27. Dezember 2026. Preise können sich ändern, die aktuellen Preise stehen direkt bei ZAP-Hosting.
 
 ## Leistung: geteilte oder eigene Ressourcen
 
@@ -83,30 +83,30 @@ Für die Verwaltung im Browser eignet sich auf beiden Servertypen [Cockpit](/blo
 
 Bei ZAP-Hosting kannst du beide Servertypen mieten oder als Lifetime-Server kaufen:
 
-- **vServer:** ab 7,29 € für 30 Tage (Paket ZAP Spark) oder 80,19 € einmalig. Das Paket ZAP Core mit 4 CPU-Kernen und 80 GB NVMe kostet 11,49 € oder 126,39 € einmalig. Die größeren Pakete kosten 16,79 €, 22,29 €, 29,49 €, 37,79 €, 49,79 €, 63,49 € und 134,49 €. Windows kostet keinen Aufpreis.
+- **vServer:** ab 5,79 € für 30 Tage (Paket ZAP Spark) oder 63,69 € einmalig. Das Paket ZAP Core mit 4 CPU-Kernen und 80 GB NVMe kostet 8,99 € oder 98,89 € einmalig. Die größeren Pakete kosten 13,29 €, 17,79 €, 23,49 €, 29,99 €, 39,79 €, 50,79 € und 107,49 €. Windows kostet keinen Aufpreis.
 - **Dedicated Server:** ab 92,99 € für 30 Tage (Intel Xeon E5 v4), größere Klassen ab 163,99 € und 192,99 €. Lifetime je nach Hardware ab 1.664,30 €.
 
 Bei längeren Mietlaufzeiten gibt es Rabatt: 90 Tage 10%, 180 Tage 17%, 365 Tage 25%.
 
-Der Abstand ist groß: Für die Miete des günstigsten Dedicated Servers bekommst du mehr als zwölf vServer im Einstiegspaket. Ein Dedicated Server lohnt sich also nur, wenn du seine Leistung tatsächlich ausnutzt.
+Der Abstand ist groß: Für die Miete des günstigsten Dedicated Servers bekommst du rund 16 vServer im Einstiegspaket. Ein Dedicated Server lohnt sich also nur, wenn du seine Leistung tatsächlich ausnutzt.
 
 ### Was bei Lifetime laufend dazukommt
 
-Der Lifetime-Preis ist nicht die ganze Rechnung. Laut ZAP-Hosting, Stand November 2026, setzt ein Lifetime-Server einen aktiven ZapX Pass voraus. Der Pass ist ein Abo für das ganze Konto und kostet in der kleinsten Stufe Plus 4,99 € je 30 Tage. Sie deckt zwei Lifetime-Server ab. Endet der Pass, wird der Server gesperrt, der Lifetime-Anspruch bleibt bestehen. Ein Lifetime-Dedicated braucht zusätzlich einen eigenen Slot für 9,90 € je 30 Tage. Prüfe die Bedingungen vor dem Kauf im Shop.
+Der Lifetime-Preis ist nicht die ganze Rechnung. Laut ZAP-Hosting, Stand Dezember 2026, setzt ein Lifetime-Server einen aktiven ZapX Pass voraus. Der Pass ist ein Abo für das ganze Konto und kostet in der kleinsten Stufe Plus 4,99 € je 30 Tage. Sie deckt zwei Lifetime-Server ab. Endet der Pass, wird der Server gesperrt, der Lifetime-Anspruch bleibt bestehen. Ein Lifetime-Dedicated braucht zusätzlich einen eigenen Slot für 9,90 € je 30 Tage. Prüfe die Bedingungen vor dem Kauf im Shop.
 
 Der Break-even ist deshalb: Lifetime-Preis ÷ (Monatsmiete − laufende Lifetime-Kosten).
 
-- **vServer, Einstieg:** 80,19 € ÷ (7,29 € − 4,99 €) ≈ 35 Monate
-- **vServer mit 4 Kernen:** 126,39 € ÷ (11,49 € − 4,99 €) ≈ 19 Monate
+- **vServer, Einstieg:** 63,69 € ÷ (5,79 € − 4,99 €) ≈ 79,6 Monate
+- **vServer mit 4 Kernen:** 98,89 € ÷ (8,99 € − 4,99 €) ≈ 24,7 Monate
 - **Dedicated Server:** 1.664,30 € ÷ (92,99 € − 14,89 €) ≈ 21 Monate. Das ist nur eine grobe Orientierung, weil beides „ab“-Preise sind und nicht zwingend zum selben Modell gehören.
 
-Läuft der Pass ohnehin schon, etwa für einen anderen Lifetime-Server, rechnet sich ein vServer nach 11 Monaten. Der Lifetime-Preis ist dort das Elffache der Miete für 30 Tage.
+Läuft der Pass ohnehin schon und ist ein Slot frei, rechnet sich ein vServer ohne Mietrabatt nach 11 Perioden à 30 Tagen. Der Lifetime-Preis ist dort das Elffache der Miete für 30 Tage.
 
 Wann sich der Kauf statt der Miete rechnet, zeigt das Diagramm. Wähle den Servertyp aus und fahre mit der Maus über die Linien. Die helle Linie ist der Kaufpreis plus Pass, solange der Haken bei „ZapX Pass einrechnen“ gesetzt ist.
 
 <BreakEvenChart initial="vserver" only="vserver,vcore,dedi" />
 
-Ausführliche Break-even-Tabellen, die Stufen des ZapX Pass und eine Checkliste für den Kauf findest du im Artikel [Lifetime Server kaufen](/blog/zap-hosting-lifetime).
+Ausführliche Break-even-Tabellen, die Stufen des ZapX Pass und eine Checkliste für den Kauf findest du im Artikel [Server kaufen statt mieten: Lifetime-Rechner](/blog/zap-hosting-lifetime). Wer die Einmalzahlung verteilen möchte, findet die Kosten der neuen Option im Vergleich [Server auf Raten kaufen](/blog/server-auf-raten-kaufen).
 
 <ZapHostingCta href="https://zap-hosting.com/vserverhomepage" title="vServer bei ZAP-Hosting" description="Linux- und Windows-vServer mieten oder als Lifetime-Server kaufen. Aktuelle Preise und Bedingungen stehen beim Anbieter." couponCode="" buttonText="vServer-Pakete ansehen" />
 

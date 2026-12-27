@@ -3,8 +3,8 @@
  * Break-even-Diagramm und Preistabellen in den Blogartikeln.
  * Preise ändern? Nur hier anpassen, Tabellen und Diagramme ziehen nach.
  *
- * Stand der Preise: am 27.11.2026 im Shop von ZAP-Hosting abgelesen.
- * Lifetime kostet dort das Elffache des Preises für 30 Tage und setzt laut
+ * Stand der Preise: am 27.12.2026 im Shop von ZAP-Hosting abgelesen.
+ * Lifetime kostet für Gameserver und vServer dort das Elffache des Preises für 30 Tage und setzt laut
  * ZAP-Hosting einen aktiven ZapX Pass voraus (Abo für das ganze Konto).
  */
 export type HostingProduct = {
@@ -21,7 +21,8 @@ export type HostingProduct = {
   lifetimeExtra?: number;
 };
 
-export const PRICES_AS_OF = 'November 2026';
+export const PRICES_AS_OF = 'Dezember 2026';
+export const PRICES_AS_OF_EN = 'December 2026';
 
 /** Rabatt mit dem Code ZAPX-M26R79 (gilt nur für Miete) */
 export const RENT_DISCOUNT = 0.2;
@@ -41,8 +42,8 @@ export const DEDICATED_SLOT = 9.9;
 export const HOSTING_PRODUCTS: HostingProduct[] = [
   { id: 'game', name: 'Gameserver (Einstieg)', short: 'Gameserver (Einstieg)', monthly: 4.49, lifetime: 49.39 },
   { id: 'palworld', name: 'Palworld-Server', short: 'Palworld-Server', monthly: 12.99, lifetime: 142.89 },
-  { id: 'vserver', name: 'vServer (Einstieg)', short: 'vServer (Einstieg)', monthly: 7.29, lifetime: 80.19 },
-  { id: 'vcore', name: 'vServer mit 4 Kernen', short: 'vServer, 4 Kerne', monthly: 11.49, lifetime: 126.39 },
+  { id: 'vserver', name: 'vServer (Einstieg)', short: 'vServer (Einstieg)', monthly: 5.79, lifetime: 63.69 },
+  { id: 'vcore', name: 'vServer mit 4 Kernen', short: 'vServer, 4 Kerne', monthly: 8.99, lifetime: 98.89 },
   {
     id: 'dedi',
     name: 'Dedicated Server (Einstieg)',

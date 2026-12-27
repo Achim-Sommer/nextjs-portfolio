@@ -153,7 +153,7 @@ Noch unsicher? Dann starte mit einem Mietserver und wechsle später.
 - **Bedingungen:** „Lifetime“ bezieht sich auf die Laufzeit des Produkts beim Hoster. Wirf vor dem Kauf einen Blick in die aktuellen Konditionen, auch dazu, was bei Produktänderungen passiert.
 - **Backups:** Auch beim gekauften Server bleibt die Sicherung deiner Welt deine Aufgabe.
 
-Eine ausführliche Checkliste und Lifetime-Preise für vServer und Dedicated Server findest du im Artikel [Lifetime Server kaufen](/blog/zap-hosting-lifetime).
+Eine ausführliche Checkliste und Lifetime-Preise für vServer und Dedicated Server findest du im Artikel [Server kaufen statt mieten: Lifetime-Rechner](/blog/zap-hosting-lifetime).
 
 <ZapHostingCta href="https://zap-hosting.com/serverpalworld" title="Palworld Server als Lifetime-Server" description="Server einmal bezahlen, laufend nur der ZapX Pass. Lifetime ab 142,89 €, mit demselben Panel wie der Mietserver." couponCode="" buttonText="Lifetime-Option prüfen" />
 

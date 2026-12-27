@@ -214,7 +214,7 @@ const guides = [
   },
   {
     href: '/blog/zap-hosting-lifetime',
-    title: 'Lifetime Server kaufen: Preise, Break-even und Haken',
+    title: 'Server kaufen statt mieten: Lohnt sich Lifetime? Mit Rechner',
     text: 'Der komplette Kostenvergleich: ZapX Pass, Break-even-Rechnung, Risiken und für wen sich die Lifetime-Option wirklich lohnt.',
   },
 ];

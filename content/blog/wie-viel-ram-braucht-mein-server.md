@@ -102,6 +102,8 @@ Ich nutze für Gameserver und vServer [ZAP-Hosting](https://zap-hosting.com/achi
 
 <ZapHostingCta href="https://zap-hosting.com/achim" title="Gameserver und vServer bei ZAP-Hosting" description="Pakete mit passendem RAM für dein Spiel oder deine Dienste, auf Wunsch auch als Lifetime-Variante." buttonText="Pakete ansehen" couponCode="ZAPX-M26R79" imageSrc="" />
 
+Wenn das passende RAM-Paket feststeht, kannst du mit dem [Rechner für Server kaufen statt mieten](/blog/zap-hosting-lifetime) prüfen, wann sich ein Lifetime-Paket inklusive laufender Kosten gegenüber der Miete rechnet.
+
 ## Häufige Fragen
 
 ### Reichen 2 GB RAM für einen vServer?

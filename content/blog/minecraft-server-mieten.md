@@ -132,7 +132,7 @@ Wichtig: Ein Lifetime-Server läuft nur mit einem aktiven ZapX Pass. Der kostet 
 
 Ein Beispiel: Das Paket für Paper mit Plugins kostet 7,49 € für 30 Tage, als Lifetime-Server also 82,39 €. Danach zahlst du statt der Miete nur noch den Pass und sparst gegenüber der Monatsmiete 2,50 € im Monat. Der Kauf hat sich damit nach rund 33 Monaten bezahlt gemacht, mit dem Jahres-Pass nach rund 22 Monaten. Hast du den Pass ohnehin schon für einen anderen Server, sind es 11 Monate.
 
-Zwei Dinge verschieben die Rechnung: Größere Pakete lohnen sich schneller, weil der Pass gleich viel kostet. Und wer länger mietet, bekommt Rabatt (10 % bei 90 Tagen, 17 % bei 180 Tagen, 25 % bei 365 Tagen), dann dauert es länger. Für die meisten Gruppen ist deshalb richtig: erst mieten, und erst kaufen, wenn klar ist, dass der Server mehrere Jahre läuft. Mehr dazu im Artikel [Server kaufen statt mieten](/blog/zap-hosting-lifetime).
+Zwei Dinge verschieben die Rechnung: Größere Pakete lohnen sich schneller, weil der Pass gleich viel kostet. Und wer länger mietet, bekommt Rabatt (10 % bei 90 Tagen, 17 % bei 180 Tagen, 25 % bei 365 Tagen), dann dauert es länger. Für die meisten Gruppen ist deshalb richtig: erst mieten, und erst kaufen, wenn klar ist, dass der Server mehrere Jahre läuft. Mehr dazu im Artikel [Server kaufen statt mieten](/blog/zap-hosting-lifetime). Wenn du die Einmalzahlung verteilen möchtest, findest du die Gesamtkosten im Ratgeber [Server auf Raten kaufen](/blog/server-auf-raten-kaufen).
 
 ## Häufige Fragen
 
