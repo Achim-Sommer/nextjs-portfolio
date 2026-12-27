@@ -48,7 +48,7 @@ export default function ArticleBrowser({
   return (
     <>
       <div className="mb-6 border border-line bg-surface p-3 sm:p-4">
-        <div className="flex flex-col gap-3 lg:flex-row">
+        <div className="flex flex-col gap-3 md:flex-row">
           <BlogSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} />
           <label className="flex flex-col sm:flex-row sm:items-center">
             <span className="sr-only">Artikel nach Thema filtern</span>

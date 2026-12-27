@@ -227,7 +227,7 @@ export default function BlogPost({ frontMatter, mdxSource, headings, slug, relat
       <ReadingProgress key={`${slug}-progress`} targetId="article-content" />
       <article>
         <header className="border-b border-line">
-          <Container className="pb-12 pt-28 sm:pb-16 sm:pt-36">
+          <Container className="blog-reading-shell pb-12 pt-28 sm:pb-16 sm:pt-36">
             <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
               <Link href="/" className="transition-colors hover:text-fg">Startseite</Link>
               <span aria-hidden="true">/</span>
@@ -295,9 +295,9 @@ export default function BlogPost({ frontMatter, mdxSource, headings, slug, relat
           </Container>
         </header>
 
-        <Container className="py-14 sm:py-20">
-          <div className={headings.length > 0 ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16' : ''}>
-            <div className="min-w-0 max-w-[740px]">
+        <Container className="blog-reading-shell py-14 sm:py-20">
+          <div className={headings.length > 0 ? 'blog-reading-grid lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16' : ''}>
+            <div className="blog-reading-copy min-w-0 max-w-[740px]">
               <TableOfContents key={`${slug}-mobile`} headings={headings} mobile />
               <div className="article [&_iframe]:aspect-video [&_iframe]:h-auto [&_iframe]:max-w-full" id="article-content">
                 <MDXRemote {...mdxSource} components={components} />
@@ -331,7 +331,7 @@ export default function BlogPost({ frontMatter, mdxSource, headings, slug, relat
 
         {relatedPosts.length > 0 && (
           <section aria-labelledby="related-articles-title" className="border-t border-line">
-            <Container className="py-16 sm:py-20">
+            <Container className="blog-related-shell py-16 sm:py-20">
               <div className="flex flex-wrap items-end justify-between gap-5">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Weiterlesen</p>

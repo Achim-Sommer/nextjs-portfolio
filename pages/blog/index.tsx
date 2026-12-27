@@ -13,6 +13,7 @@ import Head from 'next/head';
 import { generateNextSeo } from 'next-seo/pages';
 import type { LatestBlogPost } from '../../lib/blog';
 import { withBlogPreviews } from '../../lib/blog-overview';
+import styles from '../../styles/BlogIndex.module.css';
 
 interface Props {
   posts: LatestBlogPost[];
@@ -113,18 +114,18 @@ export default function Blog({ posts, topics }: Props) {
       />
       <header className="relative overflow-hidden border-b border-line">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_5%,#ff6a2b0d,transparent_55%)]" aria-hidden="true" />
-        <Container className="relative pb-10 pt-28 sm:pb-14 sm:pt-36">
-          <div className="grid items-center gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-16">
+        <Container className={`relative pb-10 pt-28 sm:pb-14 sm:pt-36 ${styles.heroContainer}`}>
+          <div className={`grid items-center gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-16 ${styles.heroGrid}`}>
             <div className="min-w-0">
               <Eyebrow index="01">Blog / Wissen</Eyebrow>
-              <h1 className="mt-6 max-w-4xl text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-fg">
+              <h1 className={`mt-6 max-w-4xl text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-fg ${styles.heroTitle}`}>
                 Anleitungen aus dem IT&#8209;Alltag<span className="text-accent">.</span>
               </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+              <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-muted ${styles.heroIntro}`}>
                 Praxiswissen zu Gameservern, Linux, Self-Hosting, KI, IT-Sicherheit, Microsoft 365 und Webentwicklung.
                 Mit Anleitungen und Tools, die du direkt nutzen kannst.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className={`mt-7 flex flex-wrap gap-3 ${styles.heroActions}`}>
                 <a href="#artikel" className="inline-flex items-center gap-2 bg-fg px-5 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                   Alle Artikel <FiArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -133,7 +134,7 @@ export default function Blog({ posts, topics }: Props) {
                 </Link>
               </div>
 
-              <dl className="mt-9 flex flex-wrap items-end gap-x-8 gap-y-4 sm:gap-x-10">
+              <dl className={`mt-9 flex flex-wrap items-end gap-x-8 gap-y-4 sm:gap-x-10 ${styles.heroStats}`}>
                 {[
                   { label: 'Artikel', value: posts.length },
                   { label: 'Themen', value: topics.length },
@@ -150,20 +151,20 @@ export default function Blog({ posts, topics }: Props) {
               <section aria-label="Empfohlener Artikel" className="min-w-0 self-stretch">
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="group relative flex h-full flex-col overflow-hidden border border-line bg-surface outline-none transition-colors hover:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+                  className={`group relative flex h-full flex-col overflow-hidden border border-line bg-surface outline-none transition-colors hover:border-accent focus-visible:ring-2 focus-visible:ring-accent ${styles.featuredCard}`}
                 >
                   <span className="absolute inset-x-0 top-0 z-10 h-px bg-accent/70" aria-hidden="true" />
                   <BlogCover post={featuredPost} sizes="(min-width: 1280px) 48vw, 95vw" eager />
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className={`flex flex-1 flex-col p-5 sm:p-6 ${styles.featuredContent}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
                       <span className="text-accent">Empfehlung</span>
                       <span className="text-faint">{featuredPost.frontmatter.readingTime} Min. Lesezeit</span>
                     </div>
-                    <h2 className="mt-3 text-2xl font-medium leading-tight tracking-[-0.03em] text-fg transition-colors group-hover:text-accent sm:text-[1.7rem]">
+                    <h2 className={`mt-3 text-2xl font-medium leading-tight tracking-[-0.03em] text-fg transition-colors group-hover:text-accent sm:text-[1.7rem] ${styles.featuredTitle}`}>
                       {featuredPost.frontmatter.title}
                     </h2>
-                    <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{featuredPost.frontmatter.description}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg">
+                    <p className={`mt-3 flex-1 text-[15px] leading-relaxed text-muted ${styles.featuredDescription}`}>{featuredPost.frontmatter.description}</p>
+                    <span className={`mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg ${styles.featuredCta}`}>
                       Artikel lesen <FiArrowUpRight className="h-4 w-4 text-accent transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </div>
