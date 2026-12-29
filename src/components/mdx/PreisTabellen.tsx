@@ -1,10 +1,10 @@
-import { HOSTING_PRODUCTS, RENT_DISCOUNT, breakEvenMonths, eur, findProduct, lifetimeCost, lifetimeRunning, months1 } from '@/data/hosting-prices';
+import { HOSTING_PRODUCTS, RENT_DISCOUNT, breakEvenMonths, eur, findProduct, lifetimeCost, lifetimeRunning, formatBreakEvenMonths } from '@/data/hosting-prices';
 
-/** „ca. 8,1 Monate“, glatte Werte ohne „ca.“ */
+/** „ca. 8,12 Monate“, glatte Werte ohne „ca.“ */
 const monthsLabel = (v: number) => {
   if (!Number.isFinite(v)) return 'rechnet sich nicht';
-  const rounded = Math.round(v * 10) / 10;
-  return `${Number.isInteger(rounded) ? '' : 'ca. '}${months1(rounded)} Monate`;
+  const rounded = Math.round(v * 100) / 100;
+  return `${Number.isInteger(rounded) ? '' : 'ca. '}${formatBreakEvenMonths(rounded)} Monate`;
 };
 
 /** Break-even aller Produkte mit ZapX Pass und für den Fall, dass der Pass ohnehin läuft. Daten aus src/data/hosting-prices.ts */
@@ -27,7 +27,7 @@ export function BreakEvenTabelle() {
             <td>{eur(p.monthly)}</td>
             <td>{eur(p.lifetime)}</td>
             <td>{monthsLabel(breakEvenMonths(p))}</td>
-            <td>{monthsLabel(p.lifetime / (p.monthly - (p.lifetimeExtra ?? 0)))}</td>
+            <td>{monthsLabel(breakEvenMonths(p, 0, false))}</td>
           </tr>
         ))}
       </tbody>

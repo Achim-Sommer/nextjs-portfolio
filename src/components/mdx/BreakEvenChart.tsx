@@ -5,12 +5,13 @@ import { useEffect, useRef, useState } from 'react';
 import {
   HOSTING_PRODUCTS,
   PASS_MONTHLY,
-  RENT_DISCOUNT,
+  rentalCouponAvailable,
+  rentalCouponDiscount,
   breakEvenMonths,
   eur,
   lifetimeCost,
   lifetimeRunning,
-  months1,
+  formatBreakEvenMonths,
   type HostingProduct,
 } from '@/data/hosting-prices';
 
@@ -93,14 +94,16 @@ export default function BreakEvenChart({
         lifetime: Math.max(1, Number.isFinite(ownLifetime) ? ownLifetime : 1),
       }
     : products.find((p) => p.id === productId) ?? products[0];
-  const monthly = discount ? product.monthly * (1 - RENT_DISCOUNT) : product.monthly;
-  const breakEven = breakEvenMonths(product, discount ? RENT_DISCOUNT : 0, pass);
+  const couponAvailable = rentalCouponAvailable(product);
+  const appliedDiscount = rentalCouponDiscount(product, discount);
+  const monthly = product.monthly * (1 - appliedDiscount);
+  const breakEven = breakEvenMonths(product, appliedDiscount, pass);
   const pays = Number.isFinite(breakEven);
   const running = lifetimeRunning(product, pass);
   const hasRunningCosts = running > 0;
   /** Gesamtkosten der Lifetime-Variante nach m Monaten */
   const life = (m: number) => lifetimeCost(product, m, pass);
-  const breakEvenText = pays ? `${months1(breakEven)} Monate` : 'nie';
+  const breakEvenText = pays ? `${formatBreakEvenMonths(breakEven)} Monate` : 'nie';
   // Zeitachse: mindestens 2 Jahre, bei spätem Break-even länger (in Halbjahresschritten, maximal 5 Jahre)
   const MONTHS = Math.min(60, Math.max(24, pays ? Math.ceil((breakEven * 1.5) / 6) * 6 : 36));
 
@@ -181,12 +184,12 @@ export default function BreakEvenChart({
   const hoverLife = hover !== null ? life(hover) : 0;
   const hoverDiff = hoverRent - hoverLife;
   // Break-even-Beschriftung links vom Punkt, wenn sie rechts nicht mehr passt (ca. 7,3 px pro Zeichen)
-  const labelText = `Break-even: ${months1(breakEven)} ${compact ? 'Mon.' : 'Monate'}`;
+  const labelText = `Break-even: ${formatBreakEvenMonths(breakEven)} ${compact ? 'Mon.' : 'Monate'}`;
   const labelFlip = geo.ix + 12 + labelText.length * 7.3 > W - PAD.right;
   const tooltipLeft = hover !== null && geo.x(hover) > W * 0.62;
 
   // Neue Animation bei jedem Produkt- oder Rabattwechsel
-  const animKey = `${isCustom ? CUSTOM : product.id}-${discount}-${pass}`;
+  const animKey = `${isCustom ? CUSTOM : product.id}-${appliedDiscount}-${pass}`;
   const play = visible ? 'animate-draw' : 'opacity-0';
 
   const gridCols =
@@ -206,12 +209,19 @@ export default function BreakEvenChart({
             <input type="checkbox" checked={pass} onChange={(e) => setPass(e.target.checked)} className="accent-[#ff6a2b]" />
             Grundpreis des ZapX Pass einrechnen ({eur(PASS_MONTHLY)} je 30 Tage)
           </label>
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
-            <input type="checkbox" checked={discount} onChange={(e) => setDiscount(e.target.checked)} className="accent-[#ff6a2b]" />
-            Miete mit 20 % Rabatt
+          <label className={`flex items-center gap-2 text-sm text-muted ${couponAvailable ? 'cursor-pointer' : 'cursor-not-allowed'}`}>
+            <input type="checkbox" checked={appliedDiscount > 0} disabled={!couponAvailable} onChange={(e) => setDiscount(e.target.checked)} className="accent-[#ff6a2b]" />
+            {isCustom ? 'Hypothetisch: Miete mit 20 % Rabatt' : 'Miete mit 20 % Rabatt'}
           </label>
         </div>
       </div>
+
+      {!couponAvailable && (
+        <p className="mb-4 text-xs text-muted">Der ZAP-Partnercode gilt laut Anbieter nicht für Dedicated Server.</p>
+      )}
+      {isCustom && (
+        <p className="mb-4 text-xs text-muted">Rabatt nur aktivieren, wenn dein Mietpreis noch nicht reduziert ist und das Produkt für den Code berechtigt ist. Separate Dedicated-Slots sind in eigenen Preisen nicht enthalten.</p>
+      )}
 
       {options.length > 1 && (
       <label className="mb-6 block sm:hidden">
@@ -371,7 +381,7 @@ export default function BreakEvenChart({
       </div>
       {pays && !geo.inRange && (
         <div className="mt-4 border border-line bg-canvas px-3 py-2 text-sm text-muted">
-          Break-even nach {months1(breakEven)} Abrechnungsperioden à 30 Tage. Der Schnittpunkt liegt außerhalb der dargestellten fünf Jahre.
+          Break-even nach {formatBreakEvenMonths(breakEven)} Abrechnungsperioden à 30 Tage. Der Schnittpunkt liegt außerhalb der dargestellten fünf Jahre.
         </div>
       )}
       {!pays && (

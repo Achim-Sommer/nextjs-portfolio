@@ -24,8 +24,13 @@ export type HostingProduct = {
 export const PRICES_AS_OF = 'Dezember 2026';
 export const PRICES_AS_OF_EN = 'December 2026';
 
-/** Rabatt mit dem Code ZAPX-M26R79 (gilt nur für Miete) */
+/** Rabatt mit dem Code ZAPX-M26R79 (nur berechtigte Mietprodukte, keine Dedicated Server). */
 export const RENT_DISCOUNT = 0.2;
+
+/** Der Partnercode gilt nicht für Dedicated Server; eigene Preise sind ein hypothetisches Szenario. */
+export const rentalCouponAvailable = (p: Pick<HostingProduct, 'id'>) => p.id !== 'dedi';
+export const rentalCouponDiscount = (p: Pick<HostingProduct, 'id'>, selected: boolean) =>
+  selected && rentalCouponAvailable(p) ? RENT_DISCOUNT : 0;
 
 /** Lifetime-Preis als Vielfaches des Preises für 30 Tage */
 export const LIFETIME_FACTOR = 11;
@@ -80,4 +85,4 @@ export const breakEvenMonths = (
 
 export const eur = (v: number) => v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
-export const months1 = (v: number) => v.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+export const formatBreakEvenMonths = (v: number) => v.toLocaleString('de-DE', { maximumFractionDigits: 2 });
