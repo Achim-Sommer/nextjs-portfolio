@@ -2,7 +2,7 @@
 title: 'vServer oder Dedicated Server? Der Vergleich'
 description: 'vServer oder Dedicated Server? Unterschiede bei Leistung, Skalierung, Sicherheit und Kosten, plus Entscheidungshilfe für Website, Docker und Datenbank.'
 date: '2024-11-27'
-lastModified: '2026-12-27'
+lastModified: '2026-12-29'
 tags: ['Server-Hosting', 'Linux', 'IT-Administration']
 featured: false
 ---
@@ -98,9 +98,9 @@ Der Break-even ist deshalb: Lifetime-Preis ÷ (Monatsmiete − laufende Lifetime
 
 - **vServer, Einstieg:** 63,69 € ÷ (5,79 € − 4,99 €) ≈ 79,6 Monate
 - **vServer mit 4 Kernen:** 98,89 € ÷ (8,99 € − 4,99 €) ≈ 24,7 Monate
-- **Dedicated Server:** 1.664,30 € ÷ (92,99 € − 14,89 €) ≈ 21 Monate. Das ist nur eine grobe Orientierung, weil beides „ab“-Preise sind und nicht zwingend zum selben Modell gehören.
+- **Dedicated Server:** 1.664,30 € ÷ (92,99 € − 14,89 €) ≈ 21,31 Perioden (nach 22 vollständigen 30-Tage-Perioden günstiger). Das ist nur eine grobe Orientierung, weil beides „ab“-Preise sind und nicht zwingend zum selben Modell gehören.
 
-Läuft der Pass ohnehin schon und ist ein Slot frei, rechnet sich ein vServer ohne Mietrabatt nach 11 Perioden à 30 Tagen. Der Lifetime-Preis ist dort das Elffache der Miete für 30 Tage.
+Läuft der Pass ohnehin schon und ist ein Slot frei, rechnet sich ein vServer ohne Mietrabatt nach 11 Perioden à 30 Tagen. Der Lifetime-Preis ist dort das Elffache der Miete für 30 Tage. Der ZAP-Partnercode gilt laut [Partnerguide](https://zap-hosting.com/en/help/articles/partner-guide-your-start-in-zapx-partnership-program#how-to-use-links-and-discount-codes) nicht für Dedicated Server.
 
 Wann sich der Kauf statt der Miete rechnet, zeigt das Diagramm. Wähle den Servertyp aus und fahre mit der Maus über die Linien. Die helle Linie ist der Kaufpreis plus Pass, solange der Haken bei „ZapX Pass einrechnen“ gesetzt ist.
 
