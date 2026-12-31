@@ -36,7 +36,7 @@ export default function ImpressumContent() {
       </section>
 
       <section>
-        <h2>Verbraucherstreitbeilegung/Universalschlichtungsstelle</h2>
+        <h2 className="hyphens-auto break-words">Verbraucherstreitbeilegung/<wbr />Universalschlichtungsstelle</h2>
         <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
       </section>
 
